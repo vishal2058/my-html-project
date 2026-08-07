@@ -2,340 +2,366 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>MindSkyra Institute – Admin Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="stylesheet" href="../css/style.css">
+<title>MindSkyra Admin Panel</title>
 
 <style>
-body {
-  margin: 0;
-  background: linear-gradient(135deg, #050b14, #0b1e2d, #1a0f2e);
-  font-family: 'Segoe UI', sans-serif;
-  color: #fff;
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
 }
 
-.container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
+body{
+background:#f4f6f9;
+padding:30px;
 }
 
-h2 { text-align: center; }
-h3 { margin-bottom: 12px; }
-
-.muted {
-  color: #9fb3c8;
-  font-size: 13px;
+.container{
+max-width:1400px;
+margin:auto;
 }
 
-/* STATS */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
-  gap: 16px;
-  margin-bottom: 20px;
+h1{
+margin-bottom:25px;
+text-align:center;
+color:#1976d2;
 }
 
-.stat {
-  background: rgba(255,255,255,0.08);
-  border-radius: 18px;
-  padding: 18px;
-  text-align: center;
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:25px;
 }
 
-.stat b { font-size: 26px; }
-
-/* BUTTONS */
-.btn {
-  padding: 12px 18px;
-  border-radius: 14px;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  background: linear-gradient(135deg, #00e5a8, #00b8ff);
-  color: #000;
+.card{
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+text-align:center;
 }
 
-.btn.reject {
-  background: linear-gradient(135deg, #ff4d4d, #ff7b7b);
+.card h2{
+font-size:35px;
+margin-bottom:10px;
 }
 
-.top-actions {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 30px;
+input{
+width:100%;
+padding:12px;
+font-size:16px;
+margin-bottom:20px;
+border-radius:8px;
+border:1px solid #ddd;
 }
 
-/* SECTIONS */
-.section {
-  margin-top: 40px;
+table{
+width:100%;
+background:#fff;
+border-collapse:collapse;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
 }
 
-/* CARDS */
-.card {
-  background: rgba(255,255,255,0.08);
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 18px;
+th{
+background:#1976d2;
+color:white;
+padding:15px;
 }
 
-.card img {
-  width: 100%;
-  border-radius: 12px;
-  margin: 10px 0;
-  cursor: zoom-in;
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
 }
 
-/* PDF LIST */
-.pdf-item {
-  padding: 10px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+button{
+padding:8px 14px;
+margin:3px;
+border:none;
+cursor:pointer;
+border-radius:5px;
+color:white;
 }
 
-.pdf-item:last-child {
-  border-bottom: none;
+.approve{
+background:green;
 }
 
-.pdf-item a {
-  color: #00e5a8;
-  text-decoration: none;
-  font-size: 13px;
+.reject{
+background:red;
 }
 
-/* SUBJECT BUTTONS */
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
-  gap: 14px;
+.admin{
+background:#673ab7;
 }
 
-.subject-btn {
-  background: rgba(255,255,255,0.08);
-  border-radius: 16px;
-  padding: 18px;
-  text-align: center;
-  cursor: pointer;
-  font-weight: 600;
+.student{
+background:#ff9800;
 }
 
-/* MODAL */
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.9);
-  z-index: 999;
-  justify-content: center;
-  align-items: center;
+.delete{
+background:black;
 }
 
-.modal img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 14px;
+@media(max-width:900px){
+
+.cards{
+grid-template-columns:1fr;
 }
 
-.modal span {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  font-size: 30px;
-  cursor: pointer;
-  color: white;
+table{
+font-size:12px;
 }
 
-.logout {
-  text-align: center;
-  margin: 40px 0;
-  cursor: pointer;
-  color: #9fb3c8;
+button{
+display:block;
+margin:5px auto;
 }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
-  <h2>⚙️ Admin Dashboard</h2>
-  <p class="muted" style="text-align:center">
-    MindSkyra Institute – Full Control Panel
-  </p>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat">👥 Students<br><b id="total">0</b></div>
-    <div class="stat">⏳ Pending<br><b id="pending">0</b></div>
-    <div class="stat">✅ Approved<br><b id="approved">0</b></div>
-    <div class="stat">❌ Rejected<br><b id="rejected">0</b></div>
-  </div>
+<h1>MindSkyra Admin Dashboard</h1>
 
-  <!-- TOP ACTION -->
-  <div class="top-actions">
-    <button class="btn" onclick="window.open('upload-pdf.html','_blank')">
-      📤 Upload PDFs (New Tab)
-    </button>
-  </div>
+<div class="cards">
 
-  <!-- PAYMENT APPROVALS -->
-  <div class="section">
-    <h3>💳 Payment Approvals</h3>
-    <div id="payments"></div>
-  </div>
-
-  <!-- UPLOADED SUBJECTS / PDFs -->
-  <div class="section">
-    <h3>📚 Uploaded Subjects & PDFs</h3>
-    <div id="pdfList"></div>
-  </div>
-
-  <!-- SUBJECT PREVIEW -->
-  <div class="section">
-    <h3>📘 Subject Preview (Student View)</h3>
-    <div class="subject-grid">
-      <div class="subject-btn" onclick="openSubject('science')">🔬 Science</div>
-      <div class="subject-btn" onclick="openSubject('math')">➗ Math</div>
-      <div class="subject-btn" onclick="openSubject('sst')">🌍 SST</div>
-      <div class="subject-btn" onclick="openSubject('languages')">🗣️ Languages</div>
-    </div>
-  </div>
-
-  <div class="logout" onclick="logout()">🚪 Logout</div>
+<div class="card">
+<h2 id="total">0</h2>
+<p>Total Users</p>
 </div>
 
-<!-- IMAGE MODAL -->
-<div class="modal" id="imgModal" onclick="closeModal()">
-  <span onclick="closeModal()">×</span>
-  <img id="modalImg">
+<div class="card">
+<h2 id="approved">0</h2>
+<p>Approved</p>
 </div>
 
-<script>
-function openSubject(subject) {
-  window.open(`../subject.html?name=${subject}`, '_blank');
-}
-</script>
+<div class="card">
+<h2 id="pending">0</h2>
+<p>Pending</p>
+</div>
+
+</div>
+
+<input
+type="text"
+id="search"
+placeholder="Search by name or email">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="usersTable">
+
+</tbody>
+
+</table>
+
+</div>
 
 <script type="module">
-import { auth, db } from "../js/firebase.js";
-import { onAuthStateChanged, signOut } from
-  "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
-  collection,
-  getDocs,
-  doc,
-  updateDoc,
-  getDoc
-} from
-  "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-const paymentsDiv = document.getElementById("payments");
-const pdfDiv = document.getElementById("pdfList");
+getFirestore,
+collection,
+getDocs,
+doc,
+updateDoc,
+deleteDoc
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) return location.href = "admin-login.html";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const adminSnap = await getDoc(doc(db, "users", user.uid));
-  if (!adminSnap.exists() || adminSnap.data().role !== "admin") {
-    alert("Access denied");
-    return location.href = "admin-login.html";
-  }
+const firebaseConfig = {
 
-  loadDashboard();
+apiKey:"YOUR_API_KEY",
+
+authDomain:"YOUR_AUTH_DOMAIN",
+
+projectId:"YOUR_PROJECT_ID",
+
+storageBucket:"YOUR_BUCKET",
+
+messagingSenderId:"YOUR_SENDER_ID",
+
+appId:"YOUR_APP_ID"
+
+};
+
+const app=initializeApp(firebaseConfig);
+
+const db=getFirestore(app);
+
+const tbody=document.getElementById("usersTable");
+
+async function loadUsers(){
+
+tbody.innerHTML="";
+
+let total=0;
+let approved=0;
+let pending=0;
+
+const snap=await getDocs(collection(db,"users"));
+
+snap.forEach(userDoc=>{
+
+const user=userDoc.data();
+
+total++;
+
+if(user.approved)
+approved++;
+else
+pending++;
+
+tbody.innerHTML+=`
+
+<tr>
+
+<td>${user.name||""}</td>
+
+<td>${user.email||""}</td>
+
+<td>${user.role||"student"}</td>
+
+<td>${user.approved?"✅ Approved":"❌ Pending"}</td>
+
+<td>
+
+<button class="approve" onclick="approve('${userDoc.id}')">
+Approve
+</button>
+
+<button class="reject" onclick="reject('${userDoc.id}')">
+Reject
+</button>
+
+<button class="admin" onclick="makeAdmin('${userDoc.id}')">
+Admin
+</button>
+
+<button class="student" onclick="makeStudent('${userDoc.id}')">
+Student
+</button>
+
+<button class="delete" onclick="removeUser('${userDoc.id}')">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+`;
+
 });
 
-async function loadDashboard() {
-  paymentsDiv.innerHTML = "";
-  pdfDiv.innerHTML = "";
+document.getElementById("total").innerHTML=total;
+document.getElementById("approved").innerHTML=approved;
+document.getElementById("pending").innerHTML=pending;
 
-  const usersSnap = await getDocs(collection(db, "users"));
-  const paySnap = await getDocs(collection(db, "payments"));
-  const pdfSnap = await getDocs(collection(db, "pdfs"));
-
-  let pending = 0, approved = 0, rejected = 0;
-
-  document.getElementById("total").innerText = usersSnap.size;
-
-  paySnap.forEach(p => {
-    const d = p.data();
-    if (d.status === "pending") pending++;
-    if (d.status === "approved") approved++;
-    if (d.status === "rejected") rejected++;
-  });
-
-  document.getElementById("pending").innerText = pending;
-  document.getElementById("approved").innerText = approved;
-  document.getElementById("rejected").innerText = rejected;
-
-  for (const p of paySnap.docs) {
-    const d = p.data();
-    if (d.status !== "pending") continue;
-
-    let studentName = "Unknown Student";
-    let studentEmail = "";
-
-    const userSnap = await getDoc(doc(db, "users", d.userId));
-    if (userSnap.exists()) {
-      const u = userSnap.data();
-      studentName = u.name || studentName;
-      studentEmail = u.email || "";
-    }
-
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = `
-      <strong>${studentName}</strong><br>
-      <span class="muted">${studentEmail}</span>
-
-      <img src="${d.screenshotUrl}"
-           onclick="openModal('${d.screenshotUrl}')">
-
-      <button class="btn" onclick="approve('${p.id}','${d.userId}')">✅ Approve</button>
-      <button class="btn reject" onclick="reject('${p.id}')">❌ Reject</button>
-    `;
-    paymentsDiv.appendChild(card);
-  }
-
-  if (pdfSnap.empty) {
-    pdfDiv.innerHTML = "<p class='muted'>No PDFs uploaded yet</p>";
-  } else {
-    pdfSnap.forEach(p => {
-      const d = p.data();
-      const div = document.createElement("div");
-      div.className = "pdf-item";
-      div.innerHTML = `
-        📘 <b>${d.subject.toUpperCase()}</b><br>
-        📄 ${d.title}<br>
-        <a href="${d.url}" target="_blank">Open PDF</a>
-      `;
-      pdfDiv.appendChild(div);
-    });
-  }
 }
 
-window.approve = async (id, uid) => {
-  await updateDoc(doc(db, "payments", id), { status: "approved" });
-  await updateDoc(doc(db, "users", uid), { approved: true });
-  loadDashboard();
-};
+window.approve=async(id)=>{
 
-window.reject = async (id) => {
-  await updateDoc(doc(db, "payments", id), { status: "rejected" });
-  loadDashboard();
-};
+await updateDoc(doc(db,"users",id),{
 
-window.logout = async () => {
-  await signOut(auth);
-  location.href = "admin-login.html";
-};
+approved:true
 
-window.openModal = (src) => {
-  document.getElementById("modalImg").src = src;
-  document.getElementById("imgModal").style.display = "flex";
-};
+});
 
-window.closeModal = () => {
-  document.getElementById("imgModal").style.display = "none";
-};
+loadUsers();
+
+}
+
+window.reject=async(id)=>{
+
+await updateDoc(doc(db,"users",id),{
+
+approved:false
+
+});
+
+loadUsers();
+
+}
+
+window.makeAdmin=async(id)=>{
+
+await updateDoc(doc(db,"users",id),{
+
+role:"admin"
+
+});
+
+loadUsers();
+
+}
+
+window.makeStudent=async(id)=>{
+
+await updateDoc(doc(db,"users",id),{
+
+role:"student"
+
+});
+
+loadUsers();
+
+}
+
+window.removeUser=async(id)=>{
+
+if(confirm("Delete this user?")){
+
+await deleteDoc(doc(db,"users",id));
+
+loadUsers();
+
+}
+
+}
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+document.querySelectorAll("#usersTable tr").forEach(row=>{
+
+row.style.display=row.innerText.toLowerCase().includes(value)?"":"none";
+
+});
+
+});
+
+loadUsers();
+
 </script>
 
 </body>
