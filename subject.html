@@ -2,86 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>MindSkyra Institute – Subject</title>
+<title>Free Study Notes & PDFs by Subject – MindSkyra Institute</title>
+<meta name="description" content="Browse free board exam study notes and downloadable PDFs by subject. Science, Math, SST, and Languages — open access, no signup required.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://mindskyra.example.com/subject.html">
 <link rel="stylesheet" href="css/style.css">
 
 <style>
-/* 🔒 FREEZE OVERLAY */
 .freeze {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(138, 146, 140, 0.96);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.freeze-box {
-  max-width: 320px;
-}
-
-.freeze-box h3 {
-  margin-bottom: 10px;
-}
-
-.freeze-box button {
-  margin-top: 25px;
-  padding: 10px 20px;
-  border: none;
-  background: #000;
-  color: #0a7683;
-  border-radius: 6px;
+  display: none;
 }
 </style>
 </head>
 
 <body>
 
-<!-- 🔒 FREEZE SCREEN -->
-<div id="freezeScreen" class="freeze" style="display:none;">
-  <div class="freeze-box">
-    <h3>🔒 Access Locked</h3>
-    <p class="muted">
-      Your payment is not approved yet.<br>
-      Please wait for admin approval.
-    </p>
-    <button onclick="location.href='payment.html'">
-      Go to Payment
-    </button>
-  </div>
-</div>
-
 <div class="container">
-  <h2 id="subjectTitle">Loading...</h2>
-  <p class="muted">MindSkyra Institute</p>
-  <div id="pdfList" class="grid" style="margin-top:20px;"></div>
+  <h1 id="subjectTitle">Loading...</h1>
+  <p class="muted">Free study material · MindSkyra Institute</p>
+  <div id="pdfList" class="grid" role="list" style="margin-top:20px;"></div>
 </div>
 
 <!-- BOTTOM NAV -->
-<div class="bottom-nav">
-  <div onclick="go('dashboard.html')">
-    <span>🏠</span>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <div onclick="go('index.html')">
+    <span aria-hidden="true">🏠</span>
     Home
   </div>
   <div class="active">
-    <span>📚</span>
+    <span aria-hidden="true">📚</span>
     Subject
   </div>
-  <div onclick="go('payment.html')">
-    <span>💳</span>
-    Payment
-  </div>
-  <div onclick="go('dashboard.html')">
-    <span>☰</span>
-    Menu
-  </div>
-</div>
+</nav>
 
 <script>
 function go(p) {
@@ -89,57 +41,53 @@ function go(p) {
 }
 </script>
 
-<!-- 🔐 FIREBASE LOGIC -->
+<!-- Firestore: read-only, no auth required -->
 <script type="module">
-import { auth, db } from "./js/firebase.js";
-import { onAuthStateChanged } from
-  "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { db } from "./js/firebase.js";
 import {
   collection,
   query,
   where,
-  getDocs,
-  doc,
-  getDoc
+  getDocs
 } from
   "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const params = new URLSearchParams(window.location.search);
 const subject = params.get("name");
 
-document.getElementById("subjectTitle").innerText =
-  subject ? subject.toUpperCase() : "SUBJECT";
+const titleEl = document.getElementById("subjectTitle");
+const displayName = subject
+  ? subject.charAt(0).toUpperCase() + subject.slice(1)
+  : "Subject";
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    location.href = "login.html";
+titleEl.innerText = subject ? displayName : "Subject";
+document.title = subject
+  ? `Free ${displayName} Notes & PDFs – MindSkyra Institute`
+  : "Free Study Notes & PDFs – MindSkyra Institute";
+
+async function loadPdfs() {
+  const list = document.getElementById("pdfList");
+
+  if (!subject) {
+    list.innerHTML = `
+      <div class="card">
+        <p class="muted">No subject selected. <a href="index.html">Go back home</a>.</p>
+      </div>
+    `;
     return;
   }
 
-  /* 🔐 CHECK APPROVAL */
-  const userRef = doc(db, "users", user.uid);
-  const userSnap = await getDoc(userRef);
-
-  const approved = userSnap.exists() &&
-                   userSnap.data()?.approved === true;
-
-  if (!approved) {
-    document.getElementById("freezeScreen").style.display = "flex";
-  }
-
-  /* LOAD PDFs (LOCKED OR UNLOCKED) */
   const q = query(
     collection(db, "pdfs"),
     where("subject", "==", subject)
   );
 
   const snap = await getDocs(q);
-  const list = document.getElementById("pdfList");
 
   if (snap.empty) {
     list.innerHTML = `
       <div class="card">
-        <p class="muted">No PDFs uploaded yet</p>
+        <p class="muted">No PDFs uploaded yet for this subject. Check back soon!</p>
       </div>
     `;
     return;
@@ -150,21 +98,21 @@ onAuthStateChanged(auth, async (user) => {
 
     const card = document.createElement("div");
     card.className = "card subject-card";
+    card.setAttribute("role", "listitem");
     card.innerHTML = `
-      <h3>${data.title}</h3>
-      <p class="muted">${approved ? "Tap to open" : "Locked"}</p>
+      <h2 style="font-size:16px;margin:0;">${data.title}</h2>
+      <p class="muted">Tap to open — free</p>
     `;
 
-    if (approved) {
-      card.onclick = () => {
-        location.href =
-          `viewer.html?pdf=${encodeURIComponent(data.url)}`;
-      };
-    }
+    card.onclick = () => {
+      location.href = `viewer.html?pdf=${encodeURIComponent(data.url)}&title=${encodeURIComponent(data.title || "")}`;
+    };
 
     list.appendChild(card);
   });
-});
+}
+
+loadPdfs();
 </script>
 
 </body>

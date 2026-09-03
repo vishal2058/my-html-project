@@ -2,10 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>MindSkyra Institute – Board Exam Success Guaranteed</title>
+<title>MindSkyra Institute – Free Board Exam Study Notes & Test Papers</title>
+<meta name="description" content="Free Science, Math, SST & Languages board exam notes, last-moment revision hacks, and test papers. No signup, no payment — open access for every student.">
+<meta name="keywords" content="free board exam notes, board exam revision, science notes, math notes, SST notes, free test papers, last minute exam hacks">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://mindskyra.example.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="MindSkyra Institute – Free Board Exam Study Notes & Test Papers">
+<meta property="og:description" content="Free Science, Math, SST & Languages board exam notes, last-moment revision hacks, and test papers. No signup, no payment.">
+<meta property="og:url" content="https://mindskyra.example.com/">
+<meta property="og:site_name" content="MindSkyra Institute">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MindSkyra Institute – Free Board Exam Study Notes & Test Papers">
+<meta name="twitter:description" content="Free Science, Math, SST & Languages board exam notes, last-moment revision hacks, and test papers.">
 
 <link rel="stylesheet" href="css/style.css">
+
+<!-- Structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "MindSkyra Institute",
+  "description": "Free board exam preparation resources covering Science, Math, SST, and Languages.",
+  "url": "https://mindskyra.example.com/",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Free Study Materials",
+    "itemListElement": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "Science Board Exam Notes" } },
+      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "Math Board Exam Notes" } },
+      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "SST Board Exam Notes" } },
+      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "Languages Board Exam Notes" } }
+    ]
+  }
+}
+</script>
 
 <style>
 * {
@@ -22,7 +58,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Animated background particles */
 .particles {
   position: fixed;
   top: 0;
@@ -59,7 +94,6 @@ body {
   flex-direction: column;
 }
 
-/* Header */
 .brand {
   display: flex;
   align-items: center;
@@ -110,7 +144,6 @@ body {
   border: 1px solid rgba(0, 229, 168, 0.3);
 }
 
-/* Hero Main */
 .hero-main {
   flex: 1;
   display: flex;
@@ -128,14 +161,14 @@ body {
 
 .discount-badge {
   display: inline-block;
-  background: linear-gradient(135deg, #ff3366, #ff6b35);
+  background: linear-gradient(135deg, #00b894, #00e5a8);
   padding: 8px 20px;
   border-radius: 25px;
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 20px;
   animation: pulse 2s infinite;
-  box-shadow: 0 0 20px rgba(255, 51, 102, 0.4);
+  box-shadow: 0 0 20px rgba(0, 229, 168, 0.4);
 }
 
 @keyframes pulse {
@@ -175,51 +208,6 @@ body {
   margin-right: auto;
 }
 
-/* Pricing */
-.pricing {
-  margin: 30px auto;
-  max-width: 400px;
-  background: linear-gradient(135deg, #061f38, #0d1013);
-  padding: 24px;
-  border-radius: 20px;
-  border: 2px solid #00b894;
-  animation: fadeInUp 0.8s ease-out 0.4s both;
-  box-shadow: 0 10px 30px rgba(0, 184, 148, 0.15);
-}
-
-.price-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 12px;
-}
-
-.original-price {
-  font-size: 24px;
-  color: #ff6b6b;
-  text-decoration: line-through;
-  opacity: 0.7;
-}
-
-.current-price {
-  font-size: 48px;
-  font-weight: 900;
-  background: linear-gradient(135deg, #00e5a8, #00ff88);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.savings {
-  background: rgba(0, 229, 168, 0.15);
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  color: #00e5a8;
-  font-weight: 600;
-}
-
 /* Stats */
 .stats {
   display: grid;
@@ -255,9 +243,59 @@ body {
   margin-top: 6px;
 }
 
+/* Subject grid */
+.subject-section {
+  margin-top: 40px;
+  animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.subject-section h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: #2d3436;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.subject-tile {
+  display: block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border: 2px solid #00b894;
+  border-radius: 18px;
+  padding: 24px 14px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.subject-tile:hover {
+  transform: translateY(-5px);
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 184, 148, 0.2);
+}
+
+.subject-tile-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.subject-tile-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2d3436;
+}
+
 /* Actions */
 .actions {
-  margin-top: 36px;
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -275,26 +313,6 @@ body {
   text-align: center;
   font-size: 16px;
   transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.actions a::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.2);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.actions a:active::before {
-  width: 300px;
-  height: 300px;
 }
 
 .btn-primary {
@@ -306,20 +324,6 @@ body {
 .btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 15px 40px rgba(0, 229, 168, 0.4);
-}
-
-.btn-secondary {
-  background: #ffffff;
-  color: #2d3436;
-  border: 2px solid #00b894;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.btn-secondary:hover {
-  background: #00b894;
-  color: #ffffff;
-  border-color: #00b894;
-  box-shadow: 0 8px 20px rgba(0, 184, 148, 0.3);
 }
 
 .admin-link {
@@ -391,20 +395,15 @@ body {
   to { opacity: 1; }
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   .hero-main h2 {
     font-size: 32px;
   }
-  
-  .current-price {
-    font-size: 40px;
-  }
-  
+
   .stats {
     grid-template-columns: 1fr;
   }
-  
+
   .features {
     grid-template-columns: 1fr;
   }
@@ -414,7 +413,6 @@ body {
 
 <body>
 
-<!-- Animated particles -->
 <div class="particles">
   <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
   <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
@@ -430,44 +428,33 @@ body {
 <div class="hero">
 
   <!-- HEADER -->
-  <div class="brand">
+  <header class="brand">
     <div class="brand-left">
-      <span class="logo">🎓</span>
+      <span class="logo" aria-hidden="true">🎓</span>
       <h1>MindSkyra Institute</h1>
     </div>
     <div class="trust-badge">
       ⭐ 4.9/5 Rated
     </div>
-  </div>
+  </header>
 
   <!-- MAIN CONTENT -->
-  <div class="hero-main">
-    
+  <main class="hero-main">
+
     <div class="discount-badge">
-      🎉 LIMITED TIME: 80% OFF Board Exam Package!
+      🎉 100% FREE Board Exam Study Material
     </div>
 
     <h2>
       Master All Subjects with<br>
-      <span class="gradient-text">Board Exam Hacks</span>
+      <span class="gradient-text">Free Board Exam Notes</span>
     </h2>
 
     <p>
       Complete Science, Math, SST & Languages preparation.<br>
-      Last-moment revision tricks, test papers & expert guidance.<br>
-      <strong>Your final touch to exam success! 🚀</strong>
+      Last-moment revision tricks and test papers — open to every student.<br>
+      <strong>No signup, no payment. Just tap and study. 🚀</strong>
     </p>
-
-    <!-- PRICING -->
-    <div class="pricing">
-      <div class="price-row">
-        <span class="original-price">₹3,799</span>
-        <span class="current-price">₹749</span>
-      </div>
-      <div class="savings">
-        💰 You Save ₹3,050 (80% OFF)
-      </div>
-    </div>
 
     <!-- STATS -->
     <div class="stats">
@@ -476,7 +463,7 @@ body {
         <span class="stat-number">4+</span>
       </div>
       <div class="stat">
-        😊 <strong>Happy Students</strong>
+        😊 <strong>Students Helped</strong>
         <span class="stat-number">1.5K+</span>
       </div>
       <div class="stat">
@@ -485,46 +472,67 @@ body {
       </div>
     </div>
 
+    <!-- SUBJECTS -->
+    <section class="subject-section" aria-label="Browse subjects">
+      <h3>Pick a subject to start</h3>
+      <div class="subject-grid">
+        <a class="subject-tile" href="subject.html?name=science">
+          <span class="subject-tile-icon" aria-hidden="true">🧪</span>
+          <span class="subject-tile-name">Science</span>
+        </a>
+        <a class="subject-tile" href="subject.html?name=math">
+          <span class="subject-tile-icon" aria-hidden="true">📐</span>
+          <span class="subject-tile-name">Math</span>
+        </a>
+        <a class="subject-tile" href="subject.html?name=sst">
+          <span class="subject-tile-icon" aria-hidden="true">🌍</span>
+          <span class="subject-tile-name">SST</span>
+        </a>
+        <a class="subject-tile" href="subject.html?name=languages">
+          <span class="subject-tile-icon" aria-hidden="true">📖</span>
+          <span class="subject-tile-name">Languages</span>
+        </a>
+      </div>
+    </section>
+
     <!-- FEATURES -->
-    <div class="features">
+    <section class="features" aria-label="What you get">
       <div class="feature">
-        <span class="feature-icon">⚡</span>
+        <span class="feature-icon" aria-hidden="true">⚡</span>
         <div class="feature-title">Last Moment Hacks</div>
         <div class="feature-desc">Quick revision strategies that work</div>
       </div>
       <div class="feature">
-        <span class="feature-icon">📝</span>
+        <span class="feature-icon" aria-hidden="true">📝</span>
         <div class="feature-title">Test Papers</div>
         <div class="feature-desc">Practice with real exam patterns</div>
       </div>
       <div class="feature">
-        <span class="feature-icon">🎯</span>
+        <span class="feature-icon" aria-hidden="true">🎯</span>
         <div class="feature-title">Expert Tips</div>
         <div class="feature-desc">From teachers who know boards</div>
       </div>
       <div class="feature">
-        <span class="feature-icon">💯</span>
+        <span class="feature-icon" aria-hidden="true">💯</span>
         <div class="feature-title">Score Boost</div>
         <div class="feature-desc">Proven methods to score higher</div>
       </div>
-    </div>
+    </section>
 
     <!-- ACTION BUTTONS -->
     <div class="actions">
-      <a href="login.html" class="btn-primary">🔐 Student Login</a>
-      <a href="register.html" class="btn-secondary">✍️ Start Learning - ₹749 Only</a>
-
+      <a href="subject.html?name=science" class="btn-primary">📚 Start Studying — Free</a>
       <a href="admin/admin-login.html" class="admin-link">
         ⚙️ Admin Login
       </a>
     </div>
-  </div>
+  </main>
 
   <!-- FOOTER -->
-  <div class="footer">
+  <footer class="footer">
     © 2026 MindSkyra Institute • Trusted by 1,500+ Students<br>
-    🔒 Secure Payment • 
-  </div>
+    100% Free Access
+  </footer>
 
 </div>
 

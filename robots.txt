@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /viewer.html
+
+Sitemap: https://mindskyra.example.com/sitemap.xml

@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>MindSkyra Institute – Study Notes</title>
+<title>Study Notes Viewer – MindSkyra Institute</title>
+<meta name="description" content="Read free board exam study notes online. No download or signup needed.">
+<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- <link rel="stylesheet" href="css/style.css"> -->
 <style>
 * {
   margin: 0;
@@ -24,7 +25,6 @@ body {
   min-height: 100vh;
 }
 
-/* Prevent screenshots and screen recording */
 body::before {
   content: '';
   position: fixed;
@@ -35,7 +35,6 @@ body::before {
   mix-blend-mode: difference;
 }
 
-/* Glass Header */
 .header {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
@@ -82,21 +81,19 @@ body::before {
   color: #80b3ff;
 }
 
-/* Main Container */
 .container {
   max-width: 1600px;
   margin: 20px auto;
   padding: 0 20px 100px 20px;
 }
 
-/* Glass PDF Container */
 .pdf-container {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   border-radius: 20px;
   padding: 15px;
-  box-shadow: 
+  box-shadow:
     0 8px 32px 0 rgba(63, 206, 232, 0.37),
     inset 0 0 60px rgba(226, 156, 156, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -109,7 +106,7 @@ body::before {
   overflow: hidden;
   border: 2px solid rgba(74, 158, 255, 0.2);
   background: #000;
-  box-shadow: 
+  box-shadow:
     0 4px 20px rgba(0, 0, 0, 0.5),
     inset 0 0 20px rgba(74, 158, 255, 0.1);
 }
@@ -121,13 +118,12 @@ body::before {
   background: #fff;
 }
 
-/* Security watermark overlay */
 .watermark {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9998;
-  background-image: 
+  background-image:
     repeating-linear-gradient(
       -45deg,
       rgba(74, 158, 255, 0.02) 0px,
@@ -138,7 +134,7 @@ body::before {
 }
 
 .watermark::after {
-  content: '🔒 PROTECTED – MINDSKYRA INSTITUTE';
+  content: '🔒 MINDSKYRA INSTITUTE';
   position: absolute;
   top: 50%;
   left: 50%;
@@ -151,7 +147,6 @@ body::before {
   letter-spacing: 15px;
 }
 
-/* Bottom Navigation */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -197,7 +192,6 @@ body::before {
   color: #b0d0ff;
 }
 
-/* Disable text selection */
 ::selection {
   background: transparent;
   color: inherit;
@@ -208,7 +202,6 @@ body::before {
   color: inherit;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .header {
     padding: 15px 20px;
@@ -222,34 +215,33 @@ body::before {
     flex-direction: column;
     gap: 10px;
   }
-  
+
   .pdf-container {
     padding: 10px;
   }
-  
+
   .viewer-container {
     height: calc(100vh - 180px);
     min-height: 500px;
   }
-  
+
   .bottom-nav {
     padding: 8px 5px;
   }
-  
+
   .bottom-nav > div {
     padding: 6px 12px;
   }
-  
+
   .bottom-nav span {
     font-size: 1.2em;
   }
-  
+
   .bottom-nav div div {
     font-size: 0.7em;
   }
 }
 
-/* Anti-screenshot layer */
 .protection-layer {
   position: fixed;
   inset: 0;
@@ -263,24 +255,16 @@ body::before {
     transparent 4px
   );
 }
-
-/* Loading state */
-.loading {
-  text-align: center;
-  padding: 50px;
-  color: #4a9eff;
-  font-size: 1.2em;
-}
 </style>
 </head>
 <body oncontextmenu="return false" oncopy="return false" oncut="return false" onpaste="return false">
 
-<!-- Glass Header -->
+<!-- Header -->
 <div class="header">
   <div class="header-content">
     <div>
-      <h1>📖 MindSkyra Institute – Study Material</h1>
-      <p class="subtitle">Premium Learning Portal</p>
+      <h1 id="pageHeading">📖 MindSkyra Institute – Study Material</h1>
+      <p class="subtitle">Free Learning Portal</p>
     </div>
     <div class="security-badge">
       🔒 Protected Content
@@ -294,6 +278,7 @@ body::before {
     <div class="viewer-container">
       <iframe
         id="pdfFrame"
+        title="Study notes PDF viewer"
         src=""
         width="100%"
         height="100%"
@@ -309,21 +294,13 @@ body::before {
 
 <!-- Bottom Navigation -->
 <div class="bottom-nav">
-  <div onclick="go('dashboard.html')">
+  <div onclick="go('index.html')">
     <span>🏠</span>
     <div>Home</div>
   </div>
   <div onclick="history.back()">
     <span>⬅️</span>
     <div>Back</div>
-  </div>
-  <div onclick="go('payment.html')">
-    <span>💳</span>
-    <div>Payment</div>
-  </div>
-  <div onclick="go('dashboard.html')">
-    <span>☰</span>
-    <div>Menu</div>
   </div>
 </div>
 
@@ -335,41 +312,35 @@ function go(p) {
 
 // Disable keyboard shortcuts
 document.addEventListener('keydown', function(e) {
-  // Prevent Print (Ctrl+P)
   if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
     e.preventDefault();
     alert('🔒 Printing is disabled');
     return false;
   }
-  
-  // Prevent Save (Ctrl+S)
+
   if ((e.ctrlKey || e.metaKey) && e.key === 's') {
     e.preventDefault();
     alert('🔒 Saving is disabled');
     return false;
   }
-  
-  // Prevent Screenshot (Print Screen)
+
   if (e.key === 'PrintScreen') {
     alert('🔒 Screenshots are not allowed');
     return false;
   }
-  
-  // Prevent DevTools
-  if (e.key === 'F12' || 
+
+  if (e.key === 'F12' ||
       ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
       ((e.ctrlKey || e.metaKey) && e.key === 'u')) {
     e.preventDefault();
     return false;
   }
-  
-  // Prevent Select All
+
   if ((e.ctrlKey || e.metaKey) && e.key === 'a') {
     e.preventDefault();
     return false;
   }
-  
-  // Prevent Copy
+
   if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
     e.preventDefault();
     alert('🔒 Copying is disabled');
@@ -377,45 +348,35 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-// Disable right-click
 document.addEventListener('contextmenu', function(e) {
   e.preventDefault();
   return false;
 });
 
-// Disable text selection with mouse
 document.addEventListener('selectstart', function(e) {
   e.preventDefault();
   return false;
 });
 
-// Disable drag
 document.addEventListener('dragstart', function(e) {
   e.preventDefault();
   return false;
 });
 
-// Detect screenshot attempts (blur/focus)
-let blurTime;
-document.addEventListener('visibilitychange', function() {
-  if (document.hidden) {
-    blurTime = Date.now();
-  } else {
-    if (blurTime && Date.now() - blurTime < 100) {
-      console.log('Potential screenshot attempt detected');
-    }
-  }
-});
-
-// Load PDF
+// Load PDF from the query string — public, no auth needed
 const params = new URLSearchParams(window.location.search);
 const pdfUrl = params.get("pdf");
+const pdfTitle = params.get("title");
+
+if (pdfTitle) {
+  document.getElementById("pageHeading").innerText = `📖 ${pdfTitle}`;
+  document.title = `${pdfTitle} – MindSkyra Institute`;
+}
 
 if (!pdfUrl) {
   alert("⚠️ Invalid PDF URL");
-  go("dashboard.html");
+  go("index.html");
 } else {
-  // Use Google Drive preview for better security
   const frameElement = document.getElementById("pdfFrame");
   if (pdfUrl.includes("drive.google.com")) {
     frameElement.src = pdfUrl.replace("/view", "/preview");
@@ -423,49 +384,6 @@ if (!pdfUrl) {
     frameElement.src = pdfUrl;
   }
 }
-
-// Monitor for DevTools
-(function() {
-  const element = new Image();
-  Object.defineProperty(element, 'id', {
-    get: function() {
-      // DevTools is open
-      location.href = 'dashboard.html';
-    }
-  });
-  console.log(element);
-})();
-</script>
-
-<!-- Firebase Authentication -->
-<script type="module">
-// Note: Replace with your actual Firebase config
-const firebaseConfig = {
-  // Your config here
-};
-
-// Uncomment when using real Firebase
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    location.href = "login.html";
-    return;
-  }
-  
-  const snap = await getDoc(doc(db, "users", user.uid));
-  if (!snap.exists() || snap.data().approved !== true) {
-    location.href = "payment-status.html";
-  }
-});
-
 </script>
 
 </body>
