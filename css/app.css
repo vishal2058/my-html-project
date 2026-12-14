@@ -1,0 +1,67 @@
+/* MindSkyra Institute — shared theme (navy + electric blue + signal yellow) */
+:root{
+  --bg:#040a22;--bg2:#071445;--panel:rgba(14,30,92,.55);--line:rgba(120,170,255,.18);
+  --ink:#f3f6ff;--mute:#a9b6e0;--blue:#1e9bff;--blue2:#3b6dff;--yellow:#ffd60a;
+  --r:18px;--font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img,svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Atmosphere: glows + fine grid + bottom light wave */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 15% 10%,rgba(30,110,255,.35),transparent 70%),
+    radial-gradient(50% 45% at 90% 20%,rgba(40,90,255,.28),transparent 70%),
+    radial-gradient(70% 40% at 50% 110%,rgba(0,170,255,.45),transparent 70%),
+    linear-gradient(180deg,#040a22 0%,#06113a 55%,#061a5a 100%)}
+.sky::after{content:"";position:absolute;inset:0;opacity:.25;
+  background-image:linear-gradient(rgba(120,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.08) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.wave{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:-1;pointer-events:none;opacity:.9}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand svg{width:44px;height:40px;filter:drop-shadow(0 4px 14px rgba(30,155,255,.45))}
+.brand b{font-size:22px;line-height:1}.brand b i{font-style:normal;color:var(--blue)}
+.brand small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.42em;color:var(--mute);margin-top:3px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-google{background:#fff;color:#1b2340;font-size:17px;min-height:56px;padding:0 28px;box-shadow:0 10px 40px rgba(30,155,255,.45),0 0 0 4px rgba(255,255,255,.08)}
+.btn-google:hover{box-shadow:0 14px 50px rgba(30,155,255,.65),0 0 0 6px rgba(255,255,255,.12)}
+.btn-google svg{width:24px;height:24px}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn[disabled]{opacity:.6;pointer-events:none}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,40px);
+  background:rgba(4,10,34,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.me{display:flex;align-items:center;gap:10px}
+.me img{width:36px;height:36px;border-radius:50%;border:2px solid var(--blue)}
+.me span{font-weight:600;font-size:14px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.me span{display:none}.brand b{font-size:19px}}
+
+/* Subject colours */
+.s-math{--c:#8b5cf6;--c2:#4c1d95}.s-science{--c:#ff8a1f;--c2:#9a3412}.s-english{--c:#2f8bff;--c2:#1e3a8a}
+.s-marathi{--c:#22d36b;--c2:#14532d}.s-hindi{--c:#e040fb;--c2:#701a75}.s-sst{--c:#ffb020;--c2:#78350f}.s-other{--c:#38bdf8;--c2:#0c4a6e}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px 12px;border-radius:var(--r);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#000) 0%,var(--c2) 100%);
+  border:2px solid var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 24px color-mix(in srgb,var(--c) 55%,transparent),0 10px 30px rgba(0,0,0,.35)}
+.tile .ic{width:44px;height:44px;color:#fff;display:grid;place-items:center;font:800 40px/1 var(--font)}
+.tile .ic svg{width:44px;height:44px}
+.tile b{font-weight:700;font-size:18px;line-height:1.15}
+.tile small{font-size:11.5px;color:rgba(255,255,255,.85);line-height:1.3}
+
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--yellow);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#1b2340;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:99;max-width:92vw}

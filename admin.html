@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin – Upload Notes – MindSkyra Institute</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:28px 16px 80px;display:grid;gap:20px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,28px)}
+h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+select option{background:#071445}
+input[type=file]{padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn-y{background:var(--yellow);color:#0a0f2c}
+.msg{font-weight:600}.msg.err{color:#ffb4b4}.msg.ok{color:#8ff0b5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:middle}
+td:last-child{text-align:right;white-space:nowrap}
+.del{color:#ff9b9b;font-weight:600;min-height:40px;padding:0 10px}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<main class="wrap">
+  <h1>Admin · Upload notes</h1>
+  <section class="card" id="login">
+    <h2>Sign in as admin</h2>
+    <button class="btn btn-google" id="g">Continue with Google</button>
+    <details style="margin-top:16px"><summary>Use email and password instead</summary>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+      <div class="row"><button class="btn btn-ghost" id="ep">Sign in</button></div>
+    </details>
+    <p class="msg err" id="lerr"></p>
+  </section>
+
+  <section class="card" id="up" hidden>
+    <h2>Add a PDF</h2>
+    <label for="title">Chapter title</label><input id="title" placeholder="e.g. Chapter 3 – Quadratic Equations">
+    <label for="subject">Subject</label><select id="subject"></select>
+    <label for="file">PDF file</label><input id="file" type="file" accept="application/pdf">
+    <div class="row"><button class="btn btn-y" id="send">Upload PDF</button><button class="btn btn-ghost" id="out">Log out</button><span class="msg" id="m"></span></div>
+  </section>
+  <section class="card" id="lib" hidden><h2>All PDFs</h2><table><tbody id="rows"></tbody></table></section>
+</main>
+<script type="module">
+import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
+import { auth, db } from "./js/firebase.js";
+import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, getDoc, collection, addDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+{
+  // Same Google Apps Script the old upload page used: it stores the file in Google Drive and returns its link
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyp9f5eKA9ZTgTZNILdPoZnsD7PCyIj-4zO9DO1Mi5X--Lo4Y79GZCacQQIQiqeDp3M/exec";
+  const $ = id => document.getElementById(id);
+  const say = (el, t, c = "") => { $(el).textContent = t; $(el).className = "msg " + c; };
+  $("subject").innerHTML = SUBJECTS.map(s => `<option value="${s.key}">${esc(s.name)}</option>`).join("") + `<option value="languages">Languages (old)</option>`;
+
+  $("g").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => say("lerr", e.code || e.message, "err"));
+  $("ep").onclick = () => signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value).catch(e => say("lerr", e.code || e.message, "err"));
+  $("out").onclick = () => signOut(auth);
+
+  onAuthStateChanged(auth, async u => {
+    $("up").hidden = $("lib").hidden = true; $("login").hidden = false;
+    if (!u) return;
+    const snap = await getDoc(doc(db, "users", u.uid)).catch(() => null);
+    if (!snap?.exists() || String(snap.data().role || "").trim() !== "admin") {
+      say("lerr", u.email + " is not an admin account.", "err"); await signOut(auth); return;
+    }
+    $("login").hidden = true; $("up").hidden = $("lib").hidden = false; loadRows();
+  });
+
+  async function loadRows() {
+    const s = await getDocs(collection(db, "pdfs"));
+    const rows = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.subject).localeCompare(b.subject) || String(a.title).localeCompare(b.title, undefined, { numeric: true }));
+    $("rows").innerHTML = rows.map(r => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(subjectInfo(String(r.subject || "")).name)}</td><td><a class="btn btn-ghost" style="min-height:40px" href="read.html?id=${encodeURIComponent(r.id)}">Open</a> <button class="del" data-id="${esc(r.id)}">Delete</button></td></tr>`).join("") || `<tr><td>No PDFs yet.</td></tr>`;
+  }
+  $("rows").addEventListener("click", async e => {
+    const b = e.target.closest(".del"); if (!b) return;
+    if (b.dataset.sure) { await deleteDoc(doc(db, "pdfs", b.dataset.id)); try { localStorage.removeItem("ms_pdfs"); } catch {} loadRows(); }
+    else { b.dataset.sure = 1; b.textContent = "Tap again to delete"; }
+  });
+
+  $("send").onclick = () => {
+    const title = $("title").value.trim(), subject = $("subject").value, file = $("file").files[0];
+    if (!title || !file) return say("m", "Add a title and choose a PDF.", "err");
+    $("send").disabled = true; say("m", "Uploading…");
+    const r = new FileReader();
+    r.onload = async () => {
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ fileName: file.name, mimeType: file.type, base64: String(r.result).split(",")[1] }) });
+        const data = await res.json();
+        if (!data.success) throw new Error("Upload failed");
+        await addDoc(collection(db, "pdfs"), { title, subject, url: data.fileUrl, createdAt: new Date() });
+        try { localStorage.removeItem("ms_pdfs"); } catch {}
+        say("m", "Uploaded ✓", "ok"); $("title").value = ""; $("file").value = ""; loadRows();
+      } catch (e) { say("m", e.message, "err"); }
+      $("send").disabled = false;
+    };
+    r.readAsDataURL(file);
+  };
+}
+</script>
+</body>
+</html>

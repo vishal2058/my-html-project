@@ -1,540 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>MindSkyra Institute – Free Board Exam Study Notes & Test Papers</title>
-<meta name="description" content="Free Science, Math, SST & Languages board exam notes, last-moment revision hacks, and test papers. No signup, no payment — open access for every student.">
-<meta name="keywords" content="free board exam notes, board exam revision, science notes, math notes, SST notes, free test papers, last minute exam hacks">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="canonical" href="https://mindskyra.example.com/">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="MindSkyra Institute – Free Board Exam Study Notes & Test Papers">
-<meta property="og:description" content="Free Science, Math, SST & Languages board exam notes, last-moment revision hacks, and test papers. No signup, no payment.">
-<meta property="og:url" content="https://mindskyra.example.com/">
-<meta property="og:site_name" content="MindSkyra Institute">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MindSkyra Institute – Free Board Exam Study Notes & Test Papers">
-<meta name="twitter:description" content="Free Science, Math, SST & Languages board exam notes, last-moment revision hacks, and test papers.">
-
-<link rel="stylesheet" href="css/style.css">
-
-<!-- Structured data for search engines -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "MindSkyra Institute",
-  "description": "Free board exam preparation resources covering Science, Math, SST, and Languages.",
-  "url": "https://mindskyra.example.com/",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Free Study Materials",
-    "itemListElement": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "Science Board Exam Notes" } },
-      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "Math Board Exam Notes" } },
-      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "SST Board Exam Notes" } },
-      { "@type": "Offer", "price": "0", "priceCurrency": "INR", "itemOffered": { "@type": "Course", "name": "Languages Board Exam Notes" } }
-    ]
-  }
-}
-</script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindSkyra Institute – SSC Board Class 10 Notes | Student Login</title>
+<meta name="description" content="MindSkyra Institute, Uttam Nagar, Pune. SSC Board Class 10 Maharashtra Board preparation: chapter-wise notes, PYQs and tests for Maths, Science, English, Marathi, Hindi and Social Science. Sign in with Google to study.">
+<meta name="theme-color" content="#040a22">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,3vw,32px) clamp(16px,4vw,48px) 40px;max-width:1320px;margin:0 auto;position:relative}
+.head{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.loc{font:700 clamp(16px,2vw,24px)/1.1 "Kalam",cursive;display:flex;align-items:center;gap:8px;transform:rotate(-6deg);transform-origin:left}
+.loc svg{width:22px;height:22px;flex:none}
+.loc span{border-bottom:3px solid var(--yellow);padding-bottom:4px}
+.page .brand{flex-direction:column;gap:6px;text-align:center}
+.page .brand svg{width:clamp(64px,7vw,92px);height:auto}
+.page .brand b{font-size:clamp(30px,4.4vw,56px)}
+.page .brand small{font-size:clamp(10px,1.1vw,15px);letter-spacing:.55em;margin:0}
+.stats{display:flex;gap:clamp(8px,1.5vw,22px);justify-content:flex-end}
+.laurel{position:relative;width:clamp(118px,12vw,160px);aspect-ratio:1.25;padding:0 22%;display:grid;place-items:center;text-align:center;line-height:1.05}
+.laurel svg{position:absolute;inset:0;width:100%;height:100%}
+.laurel b{font-size:clamp(20px,2.3vw,30px);font-weight:800}
+.laurel small{display:block;font-size:clamp(9.5px,.9vw,12px);font-weight:600;color:#e8edff}
+h1{margin:clamp(14px,2.5vw,28px) 0 0;font-weight:800;font-style:italic;font-size:clamp(58px,11vw,148px);line-height:.95;letter-spacing:-.03em;text-align:center;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+h1 em{color:var(--yellow);position:relative;display:inline-block}
+h1 em::after{content:"";position:absolute;left:8%;right:-2%;bottom:-.08em;height:.07em;background:var(--yellow);border-radius:99px;transform:rotate(-2deg)}
+.pill{margin-top:clamp(18px,2.4vw,28px);padding:10px clamp(18px,3vw,34px);border:2.5px solid #fff;border-radius:14px;transform:skewX(-8deg);font-weight:700;font-style:italic;font-size:clamp(16px,2.4vw,30px);text-align:center;background:rgba(255,255,255,.04)}
+.feat{display:flex;flex-wrap:wrap;justify-content:center;margin:clamp(20px,3vw,34px) 0 0;padding:0;list-style:none}
+.feat li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px clamp(12px,2.2vw,30px);text-align:center;font-weight:600;font-size:clamp(13px,1.35vw,17px);line-height:1.2;border-left:1px solid var(--line)}
+.feat li:first-child{border:0}
+.feat svg{width:clamp(30px,3vw,40px);height:auto;color:#fff}
+.feat svg .y{color:var(--yellow)}
+.login{margin-top:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.login p{margin:0;color:var(--mute);font-size:14px;text-align:center}
+#err{color:#ffb4b4;font-weight:600;max-width:46ch}
+.brush{margin:clamp(28px,4vw,46px) 0 18px;padding:12px clamp(40px,6vw,80px);background:var(--yellow);color:#0a0f2c;font-weight:800;font-style:italic;font-size:clamp(22px,3.4vw,44px);line-height:1;
+  clip-path:polygon(3% 12%,9% 0,40% 6%,70% 0,97% 8%,100% 42%,96% 60%,100% 88%,72% 100%,38% 93%,8% 100%,0 70%,4% 50%,0 28%)}
+.tiles{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.tiles .tile{min-height:clamp(120px,12vw,160px)}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+  .head{grid-template-columns:1fr;justify-items:center}
+  .loc{order:2;transform:rotate(-3deg);transform-origin:center}.stats{order:3;justify-content:center}
+  .feat li{width:33.3%;border:0;padding:10px 6px}
+  .login{order:1;margin-top:24px}.feat,.brush,.tiles{order:2}
 }
-
-body {
-  margin: 0;
-  background: #cdefefe7;
-  color: #000000;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  overflow-x: hidden;
-}
-
-.particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: rgba(0, 229, 168, 0.979);
-  border-radius: 50%;
-  animation: float-particle 15s infinite ease-in-out;
-}
-
-@keyframes float-particle {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translate(100px, -100vh) scale(0.5); opacity: 0; }
-}
-
-.hero {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-  animation: slideDown 0.6s ease-out;
-}
-
-@keyframes slideDown {
-  from { transform: translateY(-50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-.brand-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-left .logo {
-  font-size: 32px;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.brand-left h1 {
-  font-size: 22px;
-  font-weight: 700;
-  background: linear-gradient(135deg, #00b894, #0984e3);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.trust-badge {
-  font-size: 11px;
-  color: #00e5a8;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(0, 229, 168, 0.1);
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 229, 168, 0.3);
-}
-
-.hero-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 0;
-  animation: fadeInUp 0.8s ease-out 0.2s both;
-}
-
-@keyframes fadeInUp {
-  from { transform: translateY(30px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-.discount-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, #00b894, #00e5a8);
-  padding: 8px 20px;
-  border-radius: 25px;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 20px;
-  animation: pulse 2s infinite;
-  box-shadow: 0 0 20px rgba(0, 229, 168, 0.4);
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.hero-main h2 {
-  font-size: 40px;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  font-weight: 800;
-  color: #2d3436;
-}
-
-.hero-main .gradient-text {
-  background: linear-gradient(135deg, #00e5a8, #00b8ff, #bd00ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradient-shift 3s ease infinite;
-  background-size: 200% 200%;
-}
-
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.hero-main p {
-  margin-top: 14px;
-  color: #636e72;
-  font-size: 15px;
-  line-height: 1.6;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Stats */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 30px;
-  animation: fadeInUp 0.8s ease-out 0.6s both;
-}
-
-.stat {
-  background: linear-gradient(135deg, #bdd6f0, #9cffae);
-  padding: 18px 14px;
-  border-radius: 16px;
-  font-size: 13px;
-  border: 1px solid #000000;
-  transition: all 0.3s ease;
-  color: #000000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.stat:hover {
-  transform: translateY(-5px);
-  background: #ffffff;
-  border-color: #00b894;
-  box-shadow: 0 8px 20px rgba(0, 184, 148, 0.2);
-}
-
-.stat-number {
-  font-size: 24px;
-  font-weight: 700;
-  color: #00e5a8;
-  display: block;
-  margin-top: 6px;
-}
-
-/* Subject grid */
-.subject-section {
-  margin-top: 40px;
-  animation: fadeInUp 0.8s ease-out 0.7s both;
-}
-
-.subject-section h3 {
-  font-size: 20px;
-  margin-bottom: 16px;
-  color: #2d3436;
-}
-
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.subject-tile {
-  display: block;
-  text-decoration: none;
-  background: linear-gradient(135deg, #ffffff, #f8f9fa);
-  border: 2px solid #00b894;
-  border-radius: 18px;
-  padding: 24px 14px;
-  text-align: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.subject-tile:hover {
-  transform: translateY(-5px);
-  background: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 184, 148, 0.2);
-}
-
-.subject-tile-icon {
-  font-size: 32px;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.subject-tile-name {
-  font-size: 16px;
-  font-weight: 700;
-  color: #2d3436;
-}
-
-/* Actions */
-.actions {
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 400px;
-  margin-left: auto;
-  margin-right: auto;
-  animation: fadeInUp 0.8s ease-out 0.8s both;
-}
-
-.actions a {
-  text-decoration: none;
-  padding: 16px;
-  border-radius: 16px;
-  font-weight: 700;
-  text-align: center;
-  font-size: 16px;
-  transition: all 0.3s ease;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #00e5a8, #00b8ff);
-  color: #000;
-  box-shadow: 0 10px 30px rgba(0, 229, 168, 0.3);
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 40px rgba(0, 229, 168, 0.4);
-}
-
-.admin-link {
-  margin-top: 10px;
-  font-size: 13px;
-  color: #636e72;
-  transition: color 0.3s ease;
-}
-
-.admin-link:hover {
-  color: #00e5a8;
-}
-
-/* Features Grid */
-.features {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  animation: fadeInUp 0.8s ease-out 1s both;
-}
-
-.feature {
-  background: linear-gradient(135deg, #f8f9fa, #ffffff);
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px solid #06acf4;
-  text-align: left;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.feature:hover {
-  transform: translateX(5px);
-  border-color: #00b894;
-  background: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 184, 148, 0.15);
-}
-
-.feature-icon {
-  font-size: 24px;
-  margin-bottom: 8px;
-  display: block;
-}
-
-.feature-title {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 4px;
-  color: #2d3436;
-}
-
-.feature-desc {
-  font-size: 12px;
-  color: #636e72;
-}
-
-/* Footer */
-.footer {
-  text-align: center;
-  font-size: 12px;
-  color: #636e72;
-  padding: 20px 0;
-  animation: fadeIn 0.8s ease-out 1.2s both;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (max-width: 600px) {
-  .hero-main h2 {
-    font-size: 32px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-  }
-}
+@media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.feat li{width:50%}}
 </style>
 </head>
-
 <body>
+<div class="sky"></div>
+<svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#0af" stop-opacity=".1"/><stop offset=".5" stop-color="#3cf" stop-opacity=".9"/><stop offset="1" stop-color="#0af" stop-opacity=".1"/></linearGradient></defs><path d="M0 140C240 90 420 190 720 140S1200 80 1440 130" fill="none" stroke="url(#w)" stroke-width="3"/><path d="M0 165C300 120 480 200 760 160S1180 110 1440 155" fill="none" stroke="url(#w)" stroke-width="1.5" opacity=".7"/><path d="M0 150C240 100 420 200 720 150S1200 90 1440 140V200H0z" fill="#0a7bff" opacity=".12"/></svg>
 
-<div class="particles">
-  <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
-  <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
-  <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
-  <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
-  <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
-  <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
-  <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
-  <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
-  <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
-</div>
-
-<div class="hero">
-
-  <!-- HEADER -->
-  <header class="brand">
-    <div class="brand-left">
-      <span class="logo" aria-hidden="true">🎓</span>
-      <h1>MindSkyra Institute</h1>
+<main class="page">
+  <header class="head">
+    <div class="loc"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg><span>Uttam Nagar, Pune</span></div>
+    <div class="brand">
+      <svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#bfe3ff"/><stop offset="1" stop-color="#1e9bff"/></linearGradient></defs><path d="M32 2 6 12.5 32 23l26-10.5z" fill="#fff"/><path d="M16 17v6c4.5 4 27.5 4 32 0v-6l-16 6.5z" fill="#dbe9ff"/><path d="M54 13.5v10" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/><path d="M4 56 14 26l18 19 18-19 10 30H48.5l-4.6-14.5L32 54 20.1 41.5 15.5 56z" fill="url(#lg)"/></svg>
+      <div><b>Mind<i>Skyra</i></b><small>INSTITUTE</small></div>
     </div>
-    <div class="trust-badge">
-      ⭐ 4.9/5 Rated
+    <div class="stats">
+      <div class="laurel"><svg viewBox="0 0 125 100"><use href="#lr"/></svg><div><b>500+</b><small>Students</small></div></div>
+      <div class="laurel"><svg viewBox="0 0 125 100"><use href="#lr"/></svg><div><b>94%</b><small>Highest<br>Board Score</small></div></div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="hero-main">
+  <h1>SSC <em>Board</em></h1>
+  <div class="pill">Class 10 Maharashtra Board Preparation</div>
 
-    <div class="discount-badge">
-      🎉 100% FREE Board Exam Study Material
-    </div>
+  <ul class="feat">
+    <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="22" r="14"/><circle cx="18" cy="22" r="8"/><circle cx="18" cy="22" r="2.5" fill="currentColor"/><path class="y" stroke="currentColor" d="M18 22 34 6m-6 0h6v6"/></svg>Complete<br>Syllabus</li>
+    <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 3H9a3 3 0 0 0-3 3v28a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V13z"/><path d="M24 3v10h10M12 19h16M12 25h16M12 31h9"/></svg>PYQ &amp;<br>Expected Qs</li>
+    <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><path class="y" d="M16 13v14l11-7z" fill="currentColor" stroke="none" style="color:var(--yellow)"/></svg>Revision<br>Sessions</li>
+    <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="5" y="8" width="26" height="28" rx="3"/><path d="M11 18h8M11 25h14M11 31h10"/><path class="y" d="m21 16 5 5 11-13" stroke="currentColor"/></svg>Chapterwise<br>Tests</li>
+    <li><svg viewBox="0 0 40 40" fill="none" stroke-width="2.6"><rect x="5" y="24" width="7" height="11" rx="1.5" stroke="var(--yellow)"/><rect x="16.5" y="16" width="7" height="19" rx="1.5" stroke="var(--yellow)"/><rect x="28" y="6" width="7" height="29" rx="1.5" stroke="var(--yellow)"/></svg>Score<br>Booster</li>
+  </ul>
 
-    <h2>
-      Master All Subjects with<br>
-      <span class="gradient-text">Free Board Exam Notes</span>
-    </h2>
+  <section class="login" aria-label="Student login">
+    <button class="btn btn-google" id="go"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="goTxt">Continue with Google</span></button>
+    <p id="hint">One tap to sign in and open your study notes.</p>
+    <p id="err" hidden></p>
+  </section>
 
-    <p>
-      Complete Science, Math, SST & Languages preparation.<br>
-      Last-moment revision tricks and test papers — open to every student.<br>
-      <strong>No signup, no payment. Just tap and study. 🚀</strong>
-    </p>
+  <div class="brush">All Subjects Covered</div>
+  <div class="tiles">
+    <div class="tile s-math"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><b>Mathematics</b></div>
+    <div class="tile s-science"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9V3"/><path d="M6.8 15h10.4"/></svg></span><b>Science</b><small>Physics · Chemistry · Biology</small></div>
+    <div class="tile s-english"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 5.5c3.3-1.2 6.7-1 10 1 3.3-2 6.7-2.2 10-1v13c-3.3-1.2-6.7-1-10 1-3.3-2-6.7-2.2-10-1z"/><path d="M12 6.5v13M5 9h4M5 12h4M15 9h4M15 12h4"/></svg></span><b>English</b></div>
+    <div class="tile s-marathi"><span class="ic">अ</span><b>Marathi</b></div>
+    <div class="tile s-hindi"><span class="ic">अ</span><b>Hindi</b></div>
+    <div class="tile s-sst"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="9.5" r="2.3"/><circle cx="19" cy="9.5" r="2.3"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0M1.5 18.5a4 4 0 0 1 5.6-3.6M22.5 18.5a4 4 0 0 0-5.6-3.6"/></svg></span><b>Social Science</b><small>History · Geography · Civics · Economics</small></div>
+  </div>
+</main>
 
-    <!-- STATS -->
-    <div class="stats">
-      <div class="stat">
-        📚 <strong>All Subjects</strong>
-        <span class="stat-number">4+</span>
-      </div>
-      <div class="stat">
-        😊 <strong>Students Helped</strong>
-        <span class="stat-number">1.5K+</span>
-      </div>
-      <div class="stat">
-        ⭐ <strong>Success Rate</strong>
-        <span class="stat-number">95%</span>
-      </div>
-    </div>
+<svg width="0" height="0" style="position:absolute"><defs><g id="lr" fill="#f5c518"><g id="lh"><path d="M40 92C14 80 6 52 18 22" fill="none" stroke="#f5c518" stroke-width="3" stroke-linecap="round"/><ellipse cx="13" cy="30" rx="4" ry="9" transform="rotate(-20 13 30)"/><ellipse cx="9" cy="46" rx="4" ry="9" transform="rotate(-45 9 46)"/><ellipse cx="11" cy="62" rx="4" ry="9" transform="rotate(-65 11 62)"/><ellipse cx="20" cy="76" rx="4" ry="9" transform="rotate(-85 20 76)"/><ellipse cx="22" cy="24" rx="3.5" ry="8" transform="rotate(25 22 24)"/><ellipse cx="20" cy="40" rx="3.5" ry="8" transform="rotate(10 20 40)"/><ellipse cx="22" cy="56" rx="3.5" ry="8" transform="rotate(-10 22 56)"/><ellipse cx="30" cy="70" rx="3.5" ry="8" transform="rotate(-35 30 70)"/></g><use href="#lh" transform="matrix(-1 0 0 1 125 0)"/></g></defs></svg>
 
-    <!-- SUBJECTS -->
-    <section class="subject-section" aria-label="Browse subjects">
-      <h3>Pick a subject to start</h3>
-      <div class="subject-grid">
-        <a class="subject-tile" href="subject.html?name=science">
-          <span class="subject-tile-icon" aria-hidden="true">🧪</span>
-          <span class="subject-tile-name">Science</span>
-        </a>
-        <a class="subject-tile" href="subject.html?name=math">
-          <span class="subject-tile-icon" aria-hidden="true">📐</span>
-          <span class="subject-tile-name">Math</span>
-        </a>
-        <a class="subject-tile" href="subject.html?name=sst">
-          <span class="subject-tile-icon" aria-hidden="true">🌍</span>
-          <span class="subject-tile-name">SST</span>
-        </a>
-        <a class="subject-tile" href="subject.html?name=languages">
-          <span class="subject-tile-icon" aria-hidden="true">📖</span>
-          <span class="subject-tile-name">Languages</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="features" aria-label="What you get">
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">⚡</span>
-        <div class="feature-title">Last Moment Hacks</div>
-        <div class="feature-desc">Quick revision strategies that work</div>
-      </div>
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">📝</span>
-        <div class="feature-title">Test Papers</div>
-        <div class="feature-desc">Practice with real exam patterns</div>
-      </div>
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">🎯</span>
-        <div class="feature-title">Expert Tips</div>
-        <div class="feature-desc">From teachers who know boards</div>
-      </div>
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">💯</span>
-        <div class="feature-title">Score Boost</div>
-        <div class="feature-desc">Proven methods to score higher</div>
-      </div>
-    </section>
-
-    <!-- ACTION BUTTONS -->
-    <div class="actions">
-      <a href="subject.html?name=science" class="btn-primary">📚 Start Studying — Free</a>
-      <a href="admin/admin-login.html" class="admin-link">
-        ⚙️ Admin Login
-      </a>
-    </div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    © 2026 MindSkyra Institute • Trusted by 1,500+ Students<br>
-    100% Free Access
-  </footer>
-
-</div>
-
+<script type="module">
+{
+  const btn = document.getElementById("go"), txt = document.getElementById("goTxt"), err = document.getElementById("err");
+  const busy = on => { btn.disabled = on; txt.textContent = on ? "Signing you in…" : "Continue with Google"; };
+  const S = await import("./js/session.js");
+  const back = await S.finishRedirect();
+  const user = back || await S.currentUser();
+  if (user) { location.replace("courses.html"); }
+  else {
+    const me = S.remembered();
+    if (me?.n) txt.textContent = "Continue as " + me.n.split(" ")[0];
+    btn.onclick = async () => {
+      err.hidden = true; busy(true);
+      try { const u = await S.googleLogin(); if (u) location.replace("courses.html"); }
+      catch (e) {
+        busy(false);
+        if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+        err.textContent = e.code === "auth/unauthorized-domain"
+          ? "Login isn't enabled for this web address yet. Please tell the institute."
+          : "Sign-in didn't work (" + (e.code || e.message) + "). Please try again.";
+        err.hidden = false;
+      }
+    };
+  }
+}
+</script>
 </body>
 </html>

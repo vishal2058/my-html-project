@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /viewer.html
+Disallow: /my-html-project/admin.html
+Disallow: /my-html-project/read.html
+Disallow: /my-html-project/courses.html
 
-Sitemap: https://mindskyra.example.com/sitemap.xml
+Sitemap: https://vishal2058.github.io/my-html-project/sitemap.xml

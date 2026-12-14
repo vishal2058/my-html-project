@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Courses – MindSkyra Institute</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040a22">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com">
+<link rel="preconnect" href="https://drive.google.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,4vw,40px) 80px}
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.hello h1{margin:0;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em}
+.hello h1 em{color:var(--yellow);font-style:italic}
+.hello p{margin:6px 0 0;color:var(--mute)}
+.subj{margin-top:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:clamp(12px,1.6vw,18px)}
+.subj .tile{min-height:150px;transition:transform .18s,box-shadow .2s}
+.subj .tile:hover{transform:translateY(-4px)}
+.subj .tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.cnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.35);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.panel{margin-top:clamp(24px,3vw,36px);border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:clamp(16px,2.6vw,28px);backdrop-filter:blur(10px)}
+.panel h2{margin:0 0 4px;font-size:clamp(22px,2.6vw,30px);font-weight:800;display:flex;align-items:center;gap:12px}
+.panel h2 i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.panel>p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.doc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .15s,border-color .15s,transform .15s}
+.doc:hover{background:rgba(255,255,255,.09);border-color:var(--c);transform:translateY(-2px)}
+.doc .n{flex:none;width:44px;height:52px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(160deg,var(--c),var(--c2));position:relative}
+.doc .n::after{content:"";position:absolute;top:0;right:0;border:7px solid transparent;border-top-color:var(--bg);border-right-color:var(--bg)}
+.doc b{display:block;font-weight:600;line-height:1.3}
+.doc small{color:var(--mute);font-size:13px}
+.doc .go{margin-left:auto;flex:none;color:var(--yellow);font-weight:700;font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.skel{height:80px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:0 16px;min-height:46px;width:min(100%,340px)}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none}
+.search svg{width:18px;height:18px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<header class="top">
+  <a class="brand" href="courses.html"><svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#bfe3ff"/><stop offset="1" stop-color="#1e9bff"/></linearGradient></defs><path d="M32 2 6 12.5 32 23l26-10.5z" fill="#fff"/><path d="M16 17v6c4.5 4 27.5 4 32 0v-6l-16 6.5z" fill="#dbe9ff"/><path d="M54 13.5v10" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/><path d="M4 56 14 26l18 19 18-19 10 30H48.5l-4.6-14.5L32 54 20.1 41.5 15.5 56z" fill="url(#lg)"/></svg><div><b>Mind<i>Skyra</i></b><small>INSTITUTE</small></div></a>
+  <div class="me"><img id="av" alt="" hidden referrerpolicy="no-referrer"><span id="nm"></span><button class="btn btn-ghost" id="out">Log out</button></div>
+</header>
+
+<main class="wrap">
+  <section class="hello">
+    <div><h1 id="hi">Your <em>SSC Board</em> courses</h1><p>Class 10 Maharashtra Board · pick a subject and start reading.</p></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"></label>
+  </section>
+  <div class="subj" id="subj"></div>
+  <section class="panel" id="panel"><div class="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+</main>
+
+<script type="module">
+import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
+{
+  const $ = id => document.getElementById(id);
+  let pdfs = null, current = null, query = "";
+  let S = null;
+
+  const me = (() => { try { return JSON.parse(localStorage.getItem("ms_me")); } catch { return null; } })();
+  const showMe = (n, p) => {
+    if (n) { $("nm").textContent = n; $("hi").innerHTML = "Hi " + esc(n.split(" ")[0]) + ", ready to <em>study?</em>"; }
+    if (p) { $("av").src = p; $("av").hidden = false; }
+  };
+  if (me) showMe(me.n, me.p);
+
+  function subjectsInUse() {
+    const keys = SUBJECTS.map(s => s.key);
+    (pdfs || []).forEach(p => { if (!keys.includes(p.subject)) keys.push(p.subject); });
+    return keys.map(subjectInfo);
+  }
+  function drawSubjects() {
+    const n = k => pdfs ? pdfs.filter(p => p.subject === k).length : null;
+    $("subj").innerHTML = subjectsInUse().map(s => `
+      <button class="tile ${s.cls}" data-k="${esc(s.key)}" aria-pressed="${s.key === current}">
+        ${n(s.key) === null ? "" : `<span class="cnt">${n(s.key)}</span>`}
+        <span class="ic">${s.icon || esc(s.glyph)}</span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join("");
+  }
+  function drawList() {
+    const panel = $("panel");
+    if (!pdfs) return;
+    const q = query.toLowerCase();
+    if (q) {
+      const hits = pdfs.filter(p => p.title.toLowerCase().includes(q));
+      panel.className = "panel s-other";
+      panel.innerHTML = `<h2><i></i>Search results</h2><p>${hits.length} found for “${esc(query)}”</p>` + listHtml(hits, true);
+      return;
+    }
+    const s = subjectInfo(current);
+    const items = pdfs.filter(p => p.subject === current);
+    panel.className = "panel " + s.cls;
+    panel.innerHTML = `<h2><i></i>${esc(s.name)}</h2><p>${items.length ? items.length + " chapter" + (items.length > 1 ? "s" : "") + " · tap to read full screen" : ""}</p>` + listHtml(items);
+  }
+  function listHtml(items, showSubj) {
+    if (!items.length) return `<div class="empty">Notes for this subject are coming soon.</div>`;
+    return `<div class="list">` + items.map((p, i) => {
+      const s = subjectInfo(p.subject);
+      return `<a class="doc ${s.cls}" href="read.html?id=${encodeURIComponent(p.id)}"><span class="n">PDF</span>
+        <span><b>${esc(p.title)}</b><small>${showSubj ? esc(s.name) : "PDF notes"}</small></span><span class="go">Read →</span></a>`;
+    }).join("") + `</div>`;
+  }
+  function pick(k) {
+    current = k; query = ""; $("q").value = "";
+    try { localStorage.setItem("ms_last", k); } catch {}
+    if (location.hash !== "#" + k) history.replaceState(null, "", "#" + k);
+    drawSubjects(); drawList();
+  }
+
+  $("subj").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { pick(b.dataset.k); $("panel").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+  $("q").addEventListener("input", e => { query = e.target.value.trim(); query ? drawList() : pick(current); });
+  $("out").onclick = () => S && S.logout();
+
+  current = location.hash.slice(1) || (() => { try { return localStorage.getItem("ms_last"); } catch { return null; } })() || "math";
+  try { pdfs = JSON.parse(localStorage.getItem("ms_pdfs"))?.list || null; } catch {}
+  drawSubjects(); drawList();
+
+  S = await import("./js/session.js");
+  const user = await S.currentUser();
+  if (!user) { location.replace("index.html"); }
+  else {
+    showMe(user.displayName, user.photoURL); S.remember(user);
+    try { pdfs = await S.loadPdfs(); }
+    catch (e) { if (!pdfs) { $("panel").innerHTML = `<div class="empty">Couldn't load notes. Check your internet and refresh.</div>`; } console.warn(e); }
+    if (pdfs) { if (!subjectsInUse().some(s => s.key === current)) current = "math"; drawSubjects(); query ? drawList() : drawList(); }
+  }
+}
+</script>
+</body>
+</html>
