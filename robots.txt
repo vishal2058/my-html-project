@@ -2,6 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /my-html-project/admin.html
 Disallow: /my-html-project/read.html
-Disallow: /my-html-project/courses.html
 
 Sitemap: https://vishal2058.github.io/my-html-project/sitemap.xml

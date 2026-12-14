@@ -108,10 +108,8 @@ import { subjectInfo } from "./js/subjects.js";
 
   const hit = list && list.find(p => p.id === id);
   if (hit) open(hit);
-  const S = await import("./js/session.js");
-  const user = await S.currentUser();
-  if (!user) location.replace("index.html");
-  else if (!hit) {
+  if (!hit) {
+    const S = await import("./js/session.js");
     try { list = await S.loadPdfs(); const p = list.find(x => x.id === id); p ? open(p) : fail("This PDF was not found. Go back and pick another chapter."); }
     catch (e) { fail("Couldn't load this PDF. Check your internet and try again."); }
   }

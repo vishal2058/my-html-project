@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Courses – MindSkyra Institute</title>
-<meta name="robots" content="noindex">
+<title>Free SSC Class 10 Notes – All Subjects | MindSkyra Institute</title>
+<meta name="description" content="Free chapter-wise PDF notes for SSC Board Class 10 (Maharashtra Board): Maths, Science, English, Marathi, Hindi and Social Science. Open any chapter and read full screen.">
+<link rel="canonical" href="https://vishal2058.github.io/my-html-project/courses.html">
+<meta property="og:title" content="Free SSC Board Class 10 Notes – MindSkyra Institute">
+<meta property="og:description" content="Chapter-wise PDF notes for all subjects. Free for every student.">
+<meta property="og:image" content="https://vishal2058.github.io/my-html-project/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#040a22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +24,7 @@
 .hello h1{margin:0;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em}
 .hello h1 em{color:var(--yellow);font-style:italic}
 .hello p{margin:6px 0 0;color:var(--mute)}
-.subj{margin-top:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:clamp(12px,1.6vw,18px)}
+.subj{margin-top:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:clamp(12px,1.6vw,18px)}
 .subj .tile{min-height:150px;transition:transform .18s,box-shadow .2s}
 .subj .tile:hover{transform:translateY(-4px)}
 .subj .tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
@@ -39,6 +44,9 @@
 .empty{padding:24px;text-align:center;color:var(--mute)}
 .skel{height:80px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
+.wa{background:#25d366;color:#04210f;min-height:42px;padding:0 16px;font-size:14px}.wa svg{width:20px;height:20px}
+@media(max-width:560px){.wa span{display:none}.wa{padding:0 11px}}
+.free{display:inline-block;margin-bottom:10px;font-weight:800;font-size:12px;letter-spacing:.04em;color:#0a0f2c;background:#7dffb0;padding:4px 11px;border-radius:99px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:0 16px;min-height:46px;width:min(100%,340px)}
 .search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none}
 .search svg{width:18px;height:18px;color:var(--mute)}
@@ -48,12 +56,12 @@
 <div class="sky"></div>
 <header class="top">
   <a class="brand" href="courses.html"><svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#bfe3ff"/><stop offset="1" stop-color="#1e9bff"/></linearGradient></defs><path d="M32 2 6 12.5 32 23l26-10.5z" fill="#fff"/><path d="M16 17v6c4.5 4 27.5 4 32 0v-6l-16 6.5z" fill="#dbe9ff"/><path d="M54 13.5v10" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/><path d="M4 56 14 26l18 19 18-19 10 30H48.5l-4.6-14.5L32 54 20.1 41.5 15.5 56z" fill="url(#lg)"/></svg><div><b>Mind<i>Skyra</i></b><small>INSTITUTE</small></div></a>
-  <div class="me"><img id="av" alt="" hidden referrerpolicy="no-referrer"><span id="nm"></span><button class="btn btn-ghost" id="out">Log out</button></div>
+  <div class="me"><a class="btn wa" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span>Share</span></a><img id="av" alt="" hidden referrerpolicy="no-referrer"><span id="nm"></span><button class="btn btn-ghost" id="join" hidden>Join free</button><button class="btn btn-ghost" id="out" hidden>Log out</button></div>
 </header>
 
 <main class="wrap">
   <section class="hello">
-    <div><h1 id="hi">Your <em>SSC Board</em> courses</h1><p>Class 10 Maharashtra Board · pick a subject and start reading.</p></div>
+    <div><span class="free">100% FREE</span><h1 id="hi">Your <em>SSC Board</em> courses</h1><p>Class 10 Maharashtra Board · pick a subject and start reading.</p></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"></label>
   </section>
   <div class="subj" id="subj"></div>
@@ -69,10 +77,12 @@ import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
 
   const me = (() => { try { return JSON.parse(localStorage.getItem("ms_me")); } catch { return null; } })();
   const showMe = (n, p) => {
+    $("join").hidden = true; $("out").hidden = false;
     if (n) { $("nm").textContent = n; $("hi").innerHTML = "Hi " + esc(n.split(" ")[0]) + ", ready to <em>study?</em>"; }
     if (p) { $("av").src = p; $("av").hidden = false; }
   };
-  if (me) showMe(me.n, me.p);
+  if (me) showMe(me.n, me.p); else $("join").hidden = false;
+  $("share").href = "https://wa.me/?text=" + encodeURIComponent("Free SSC Board Class 10 notes for all subjects – MindSkyra Institute 📚 " + location.origin + location.pathname.replace(/courses\.html$/, ""));
 
   function subjectsInUse() {
     const keys = SUBJECTS.map(s => s.key);
@@ -125,14 +135,14 @@ import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
   drawSubjects(); drawList();
 
   S = await import("./js/session.js");
-  const user = await S.currentUser();
-  if (!user) { location.replace("index.html"); }
-  else {
-    showMe(user.displayName, user.photoURL); S.remember(user);
-    try { pdfs = await S.loadPdfs(); }
-    catch (e) { if (!pdfs) { $("panel").innerHTML = `<div class="empty">Couldn't load notes. Check your internet and refresh.</div>`; } console.warn(e); }
-    if (pdfs) { if (!subjectsInUse().some(s => s.key === current)) current = "math"; drawSubjects(); query ? drawList() : drawList(); }
-  }
+  $("join").onclick = async () => { try { const u = await S.googleLogin(); if (u) showMe(u.displayName, u.photoURL); } catch (e) { console.warn(e); } };
+  S.currentUser().then(user => {
+    if (user) { showMe(user.displayName, user.photoURL); S.remember(user); }
+    else { try { localStorage.removeItem("ms_me"); } catch {} $("join").hidden = false; $("out").hidden = true; $("av").hidden = true; $("nm").textContent = ""; }
+  });
+  try { pdfs = await S.freshPdfs(); }
+  catch (e) { if (!pdfs) { $("panel").innerHTML = `<div class="empty">Couldn't load notes. Check your internet and refresh.</div>`; } console.warn(e); }
+  if (pdfs) { if (!subjectsInUse().some(s => s.key === current)) current = "math"; drawSubjects(); drawList(); }
 }
 </script>
 </body>

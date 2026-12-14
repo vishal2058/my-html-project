@@ -49,7 +49,7 @@ export function currentUser() {
 export async function logout() {
   try { localStorage.removeItem("ms_me"); } catch {}
   await signOut(auth);
-  location.replace("index.html");
+  location.reload();
 }
 
 export function remember(u) {
@@ -62,6 +62,15 @@ export function remembered() {
 // All PDFs in one request, cached locally so the next visit opens instantly
 export function cachedPdfs() {
   try { return JSON.parse(localStorage.getItem("ms_pdfs"))?.list || null; } catch { return null; }
+}
+// Re-download the chapter list at most every few hours per device.
+// Keeps the site fast and keeps Firebase free-tier reads low when many students visit.
+export async function freshPdfs(maxAgeMs = 3 * 3600e3) {
+  try {
+    const c = JSON.parse(localStorage.getItem("ms_pdfs"));
+    if (c?.list?.length && Date.now() - c.at < maxAgeMs) return c.list;
+  } catch {}
+  return loadPdfs();
 }
 export async function loadPdfs() {
   const snap = await getDocs(collection(db, "pdfs"));
