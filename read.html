@@ -52,13 +52,13 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background
 </main>
 
 <script type="module">
-import { subjectInfo } from "./js/subjects.js";
+import { subjectInfo, className } from "./js/subjects.js";
 {
   const $ = id => document.getElementById(id);
   const id = new URLSearchParams(location.search).get("id");
   const mobile = matchMedia("(pointer:coarse)").matches;
   let list = null;
-  try { list = JSON.parse(localStorage.getItem("ms_pdfs"))?.list || null; } catch {}
+  try { list = JSON.parse(localStorage.getItem("ms_pdfs2"))?.list || null; } catch {}
 
   function driveId(u) { const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/); return m && m[1]; }
   function viewUrl(u) {
@@ -68,11 +68,11 @@ import { subjectInfo } from "./js/subjects.js";
   }
   function open(p) {
     const s = subjectInfo(p.subject);
-    document.body.className = s.cls;
-    $("t").textContent = p.title; $("sub").textContent = s.name;
+    document.body.style.cssText = s.st;
+    $("t").textContent = p.title; $("sub").textContent = className(p.cls) + " · " + s.name;
     document.title = p.title + " – MindSkyra Institute";
-    $("back").href = "courses.html#" + p.subject;
-    const same = list.filter(x => x.subject === p.subject), i = same.findIndex(x => x.id === p.id);
+    $("back").href = "courses.html#" + p.cls + "-" + p.subject;
+    const same = list.filter(x => x.subject === p.subject && x.cls === p.cls), i = same.findIndex(x => x.id === p.id);
     const nav = (b, x) => { b.disabled = !x; b.onclick = x ? () => location.replace("read.html?id=" + encodeURIComponent(x.id)) : null; };
     nav($("prev"), same[i - 1]); nav($("next"), same[i + 1]);
     const f = document.createElement("iframe");

@@ -3,108 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin – Upload Notes – MindSkyra Institute</title>
-<meta name="robots" content="noindex">
+<title>Admin Panel – MindSkyra Institute</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#040a22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
 <style>
-.wrap{max-width:900px;margin:0 auto;padding:28px 16px 80px;display:grid;gap:20px}
-.card{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,28px)}
-h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:800}
-h2{margin:0 0 14px;font-size:20px}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px clamp(14px,3vw,32px) 80px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:clamp(16px,2.6vw,26px);backdrop-filter:blur(10px)}
+h1{margin:0;font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.1}
+h2{margin:0 0 14px;font-size:20px;font-weight:700}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 input,select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
 select option{background:#071445}
-input[type=file]{padding:12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.btn-y{background:var(--yellow);color:#0a0f2c}
-.msg{font-weight:600}.msg.err{color:#ffb4b4}.msg.ok{color:#8ff0b5}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:middle}
-td:last-child{text-align:right;white-space:nowrap}
-.del{color:#ff9b9b;font-weight:600;min-height:40px;padding:0 10px}
+input[type=file]{padding:11px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-y{background:var(--yellow);color:#0a0f2c;font-weight:700}
+.msg{font-weight:600;font-size:14px;margin:12px 0 0}.err{color:#ffb4b4}.ok{color:#8ff0b5}
+.login{max-width:420px;margin:8vh auto 0}
+.login .brand{justify-content:center;margin-bottom:18px}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:4px;height:40px;padding:0 12px;color:var(--mute);font-size:13px;font-weight:600}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;color:var(--yellow)}
+.stat span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+.form{position:sticky;top:20px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.form{position:static}}
+.seg{display:flex;background:rgba(255,255,255,.06);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue2);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin-bottom:12px}
+@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-top:8px}
+.item .dot{flex:none;width:10px;height:38px;border-radius:6px;background:linear-gradient(var(--c),var(--c2))}
+.item .tx{flex:1}.item b{display:block;font-weight:600;line-height:1.3}.item small{color:var(--mute);font-size:13px}
+.item .acts{display:flex;gap:6px;flex:none}
+.sm{min-height:40px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.sm:hover{background:rgba(255,255,255,.12)}
+.del{color:#ff9b9b}.del.sure{background:#b91c1c;color:#fff;border-color:#b91c1c}
+@media(max-width:560px){.item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-end}}
+.editing{outline:2px solid var(--yellow);outline-offset:2px}
+.prog{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
 </style>
 </head>
 <body>
 <div class="sky"></div>
-<main class="wrap">
-  <h1>Admin · Upload notes</h1>
-  <section class="card" id="login">
-    <h2>Sign in as admin</h2>
-    <button class="btn btn-google" id="g">Continue with Google</button>
-    <details style="margin-top:16px"><summary>Use email and password instead</summary>
-      <label for="em">Email</label><input id="em" type="email" autocomplete="username">
-      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
-      <div class="row"><button class="btn btn-ghost" id="ep">Sign in</button></div>
-    </details>
-    <p class="msg err" id="lerr"></p>
-  </section>
 
-  <section class="card" id="up" hidden>
-    <h2>Add a PDF</h2>
-    <label for="title">Chapter title</label><input id="title" placeholder="e.g. Chapter 3 – Quadratic Equations">
-    <label for="subject">Subject</label><select id="subject"></select>
-    <label for="file">PDF file</label><input id="file" type="file" accept="application/pdf">
-    <div class="row"><button class="btn btn-y" id="send">Upload PDF</button><button class="btn btn-ghost" id="out">Log out</button><span class="msg" id="m"></span></div>
+<main class="wrap" id="loginView">
+  <section class="card login">
+    <div class="brand"><svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#bfe3ff"/><stop offset="1" stop-color="#1e9bff"/></linearGradient></defs><path d="M32 2 6 12.5 32 23l26-10.5z" fill="#fff"/><path d="M16 17v6c4.5 4 27.5 4 32 0v-6l-16 6.5z" fill="#dbe9ff"/><path d="M54 13.5v10" stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"/><path d="M4 56 14 26l18 19 18-19 10 30H48.5l-4.6-14.5L32 54 20.1 41.5 15.5 56z" fill="url(#lg)"/></svg><div><b>Mind<i>Skyra</i></b><small>ADMIN PANEL</small></div></div>
+    <form id="lf" autocomplete="on">
+      <label for="un">Username</label><input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye">Show</button></div>
+      <div class="row" style="margin-top:18px"><button class="btn btn-y" id="lb" style="width:100%">Log in</button></div>
+      <p class="msg err" id="lerr"></p>
+    </form>
   </section>
-  <section class="card" id="lib" hidden><h2>All PDFs</h2><table><tbody id="rows"></tbody></table></section>
 </main>
+
+<main class="wrap" id="appView" hidden>
+  <div class="head">
+    <div><h1>Admin panel</h1><span style="color:var(--mute)" id="who"></span></div>
+    <div class="row"><a class="btn btn-ghost" href="courses.html" target="_blank" rel="noopener">View site</a><button class="btn btn-ghost" id="out">Log out</button></div>
+  </div>
+  <div class="stats"><div class="stat"><b id="nP">0</b><span>PDFs</span></div><div class="stat"><b id="nC">0</b><span>Classes</span></div><div class="stat"><b id="nS">0</b><span>Subjects</span></div></div>
+
+  <div class="grid">
+    <section class="card form" id="formCard">
+      <h2 id="fh">Add a PDF</h2>
+      <form id="ff">
+        <div class="two">
+          <div><label for="fClass">Class</label><select id="fClass"></select></div>
+          <div><label for="fSub">Subject</label><select id="fSub"></select></div>
+        </div>
+        <div id="otherClassBox" hidden><label for="fClassOther">Class name</label><input id="fClassOther" placeholder="e.g. Diploma, MHT-CET"></div>
+        <div id="otherSubBox" hidden><label for="fSubOther">Subject name</label><input id="fSubOther" placeholder="e.g. Defence Studies"></div>
+        <label for="fTitle">Title</label><input id="fTitle" placeholder="e.g. Chapter 3 – Quadratic Equations" required>
+        <label>PDF</label>
+        <div class="seg" role="group" aria-label="PDF source"><button type="button" data-src="file" aria-pressed="true">Upload file</button><button type="button" data-src="link" aria-pressed="false">Google Drive link</button></div>
+        <div id="srcFile"><input id="fFile" type="file" accept="application/pdf" style="margin-top:10px"><small style="color:var(--mute)" id="keepNote" hidden>Leave empty to keep the current PDF.</small></div>
+        <div id="srcLink" hidden><input id="fLink" type="url" placeholder="https://drive.google.com/file/d/…" style="margin-top:10px"><small style="color:var(--mute)">Share the file as “Anyone with the link can view”.</small></div>
+        <div class="prog" id="prog" hidden><i></i></div>
+        <div class="row" style="margin-top:18px"><button class="btn btn-y" id="save">Add PDF</button><button type="button" class="btn btn-ghost" id="cancel" hidden>Cancel</button></div>
+        <p class="msg" id="fm"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">All PDFs <span id="shown" style="color:var(--mute);font-size:14px;font-weight:500"></span></h2><button class="sm" id="sync" title="Rebuild the list students see">Refresh list</button></div>
+      <div class="filters" style="margin-top:14px">
+        <select id="xClass" aria-label="Filter by class"></select>
+        <select id="xSub" aria-label="Filter by subject"></select>
+        <input id="xQ" type="search" placeholder="Search titles" aria-label="Search titles">
+      </div>
+      <div id="items"><p style="color:var(--mute)">Loading…</p></div>
+    </section>
+  </div>
+</main>
+<p class="toast" id="toast" hidden></p>
+
 <script type="module">
-import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
+import { ALL_SUBJECTS, CLASSES, subjectInfo, className, slug, esc } from "./js/subjects.js";
 import { auth, db } from "./js/firebase.js";
-import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { doc, getDoc, collection, addDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 {
-  // Same Google Apps Script the old upload page used: it stores the file in Google Drive and returns its link
+  // A username becomes a Firebase login email. Passwords are never stored in this code.
+  const DOMAIN = "mindskyra.app";
+  const MAIN_ADMIN = "vishal2618@" + DOMAIN;
+  // Google Apps Script that saves uploaded files to Google Drive and returns a link
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyp9f5eKA9ZTgTZNILdPoZnsD7PCyIj-4zO9DO1Mi5X--Lo4Y79GZCacQQIQiqeDp3M/exec";
+
   const $ = id => document.getElementById(id);
   const say = (el, t, c = "") => { $(el).textContent = t; $(el).className = "msg " + c; };
-  $("subject").innerHTML = SUBJECTS.map(s => `<option value="${s.key}">${esc(s.name)}</option>`).join("") + `<option value="languages">Languages (old)</option>`;
+  const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 3500); };
+  let rows = [], editId = null, src = "file";
 
-  $("g").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => say("lerr", e.code || e.message, "err"));
-  $("ep").onclick = () => signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value).catch(e => say("lerr", e.code || e.message, "err"));
+  /* ---------- Login ---------- */
+  $("eye").onclick = () => { const p = $("pw"); p.type = p.type === "password" ? "text" : "password"; $("eye").textContent = p.type === "password" ? "Show" : "Hide"; };
+  $("lf").onsubmit = async e => {
+    e.preventDefault();
+    const user = $("un").value.trim().toLowerCase(), pass = $("pw").value;
+    const email = user.includes("@") ? user : user + "@" + DOMAIN;
+    $("lb").disabled = true; say("lerr", "");
+    try { await signInWithEmailAndPassword(auth, email, pass); }
+    catch (err) {
+      // The very first login of the main admin creates the account with the password typed here
+      if (email === MAIN_ADMIN && ["auth/invalid-credential", "auth/user-not-found", "auth/invalid-login-credentials"].includes(err.code)) {
+        try {
+          const r = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(db, "users", r.user.uid), { name: user, email, role: "admin", createdAt: serverTimestamp() }, { merge: true }).catch(() => {});
+        } catch (e2) {
+          say("lerr", e2.code === "auth/email-already-in-use" ? "Wrong password." : e2.code === "auth/operation-not-allowed" ? "Turn on Email/Password in Firebase → Authentication → Sign-in method." : "Login failed: " + (e2.code || e2.message), "err");
+        }
+      } else say("lerr", err.code === "auth/too-many-requests" ? "Too many tries. Wait a minute and try again." : "Wrong username or password.", "err");
+    }
+    $("lb").disabled = false;
+  };
   $("out").onclick = () => signOut(auth);
 
   onAuthStateChanged(auth, async u => {
-    $("up").hidden = $("lib").hidden = true; $("login").hidden = false;
-    if (!u) return;
-    const snap = await getDoc(doc(db, "users", u.uid)).catch(() => null);
-    if (!snap?.exists() || String(snap.data().role || "").trim() !== "admin") {
-      say("lerr", u.email + " is not an admin account.", "err"); await signOut(auth); return;
-    }
-    $("login").hidden = true; $("up").hidden = $("lib").hidden = false; loadRows();
+    if (!u) { $("appView").hidden = true; $("loginView").hidden = false; return; }
+    let ok = u.email === MAIN_ADMIN;
+    if (!ok) { const s = await getDoc(doc(db, "users", u.uid)).catch(() => null); ok = String(s?.data()?.role || "").trim() === "admin"; }
+    if (!ok) { say("lerr", "This account is not an admin.", "err"); await signOut(auth); return; }
+    $("who").textContent = "Signed in as " + (u.email || "").replace("@" + DOMAIN, "");
+    $("loginView").hidden = true; $("appView").hidden = false;
+    try { await load(); await publish(true); } catch (err) { $("items").innerHTML = `<p class="msg err">Couldn't load PDFs: ${esc(err.code || err.message)}</p>`; }
   });
 
-  async function loadRows() {
-    const s = await getDocs(collection(db, "pdfs"));
-    const rows = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.subject).localeCompare(b.subject) || String(a.title).localeCompare(b.title, undefined, { numeric: true }));
-    $("rows").innerHTML = rows.map(r => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(subjectInfo(String(r.subject || "")).name)}</td><td><a class="btn btn-ghost" style="min-height:40px" href="read.html?id=${encodeURIComponent(r.id)}">Open</a> <button class="del" data-id="${esc(r.id)}">Delete</button></td></tr>`).join("") || `<tr><td>No PDFs yet.</td></tr>`;
+  /* ---------- Form ---------- */
+  const OTHER = "__other";
+  $("fClass").innerHTML = CLASSES.map(c => `<option value="${c}">${className(c)}</option>`).join("") + `<option value="${OTHER}">Other…</option>`;
+  $("fClass").value = "10";
+  $("fSub").innerHTML = ALL_SUBJECTS.map(s => `<option value="${s.key}">${esc(s.name)}</option>`).join("") + `<option value="${OTHER}">Other…</option>`;
+  $("fClass").onchange = () => $("otherClassBox").hidden = $("fClass").value !== OTHER;
+  $("fSub").onchange = () => $("otherSubBox").hidden = $("fSub").value !== OTHER;
+  document.querySelector(".seg").onclick = e => { const b = e.target.closest("[data-src]"); if (b) setSrc(b.dataset.src); };
+  function setSrc(s) {
+    src = s; document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === s));
+    $("srcFile").hidden = s !== "file"; $("srcLink").hidden = s !== "link";
   }
-  $("rows").addEventListener("click", async e => {
-    const b = e.target.closest(".del"); if (!b) return;
-    if (b.dataset.sure) { await deleteDoc(doc(db, "pdfs", b.dataset.id)); try { localStorage.removeItem("ms_pdfs"); } catch {} loadRows(); }
-    else { b.dataset.sure = 1; b.textContent = "Tap again to delete"; }
+  function setSelect(sel, box, input, val) {
+    if ([...$(sel).options].some(o => o.value === val)) { $(sel).value = val; $(box).hidden = true; }
+    else { $(sel).value = OTHER; $(box).hidden = false; $(input).value = val; }
+  }
+  function resetForm() {
+    editId = null; $("ff").reset(); $("fClass").value = "10"; $("otherClassBox").hidden = $("otherSubBox").hidden = true;
+    $("fh").textContent = "Add a PDF"; $("save").textContent = "Add PDF"; $("cancel").hidden = true; $("keepNote").hidden = true;
+    $("formCard").classList.remove("editing"); setSrc("file");
+  }
+  $("cancel").onclick = () => { resetForm(); say("fm", ""); };
+
+  function startEdit(id) {
+    const r = rows.find(x => x.id === id); if (!r) return;
+    editId = id;
+    setSelect("fClass", "otherClassBox", "fClassOther", r.cls);
+    setSelect("fSub", "otherSubBox", "fSubOther", r.subject);
+    $("fTitle").value = r.title; $("fLink").value = r.url; $("fFile").value = "";
+    $("fh").textContent = "Edit PDF"; $("save").textContent = "Save changes"; $("cancel").hidden = false; $("keepNote").hidden = false;
+    setSrc("file"); $("formCard").classList.add("editing"); say("fm", "");
+    $("formCard").scrollIntoView({ behavior: "smooth", block: "start" }); $("fTitle").focus({ preventScroll: true });
+  }
+
+  const linkOk = u => /^https:\/\/(drive|docs)\.google\.com\//.test(u) || /^https:\/\/.+\.pdf(\?|#|$)/i.test(u);
+  function upload(file) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onerror = () => rej(new Error("Couldn't read the file."));
+      fr.onload = async () => {
+        try {
+          const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ fileName: file.name, mimeType: file.type || "application/pdf", base64: String(fr.result).split(",")[1] }) });
+          const d = await r.json();
+          d.success && d.fileUrl ? res(d.fileUrl) : rej(new Error("Upload failed. Try again, or use a Google Drive link."));
+        } catch { rej(new Error("Upload failed. Check internet, or use a Google Drive link.")); }
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function progress(on) {
+    $("prog").hidden = !on; const i = $("prog").firstElementChild; clearInterval(progress.t);
+    if (on) { let w = 5; i.style.width = w + "%"; progress.t = setInterval(() => { w += (92 - w) * .08; i.style.width = w + "%"; }, 300); }
+  }
+
+  $("ff").onsubmit = async e => {
+    e.preventDefault();
+    const cls = $("fClass").value === OTHER ? $("fClassOther").value.trim() : $("fClass").value;
+    const subject = $("fSub").value === OTHER ? slug($("fSubOther").value) : $("fSub").value;
+    const title = $("fTitle").value.trim();
+    const file = $("fFile").files[0], link = $("fLink").value.trim();
+    if (!cls || !subject || !title) return say("fm", "Fill in class, subject and title.", "err");
+    if (cls.includes("-")) return say("fm", "Class name can't contain a dash (-).", "err");
+    const old = editId && rows.find(x => x.id === editId);
+    if (src === "file" && !file && !old) return say("fm", "Choose a PDF file, or switch to Google Drive link.", "err");
+    if (src === "file" && file && file.type && file.type !== "application/pdf") return say("fm", "That file isn't a PDF.", "err");
+    if (src === "link" && !linkOk(link)) return say("fm", "Paste a Google Drive link (or a direct .pdf link).", "err");
+    $("save").disabled = true;
+    try {
+      let url = old ? old.url : "";
+      if (src === "link") url = link;
+      else if (file) { say("fm", "Uploading " + file.name + "…"); progress(true); url = await upload(file); }
+      const data = { title, subject, class: cls, url, updatedAt: serverTimestamp() };
+      if (old) { await updateDoc(doc(db, "pdfs", editId), data); toast("Saved ✓"); }
+      else { data.createdAt = serverTimestamp(); await addDoc(collection(db, "pdfs"), data); toast("PDF added ✓"); }
+      say("fm", ""); resetForm(); await load(); await publish();
+    } catch (err) {
+      say("fm", err.code === "permission-denied" ? "Firebase refused this change. Update the Firestore rules (see firestore.rules)." : err.message, "err");
+    }
+    progress(false); $("save").disabled = false;
+  };
+
+  /* ---------- List ---------- */
+  async function load() {
+    const s = await getDocs(collection(db, "pdfs"));
+    rows = s.docs.map(d => { const x = d.data(); return { id: d.id, title: String(x.title || "Untitled"), subject: String(x.subject || "other").toLowerCase().trim(), cls: String(x.class || "10").trim(), url: String(x.url || "") }; });
+    rows.sort((a, b) => a.cls.localeCompare(b.cls, undefined, { numeric: true }) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title, undefined, { numeric: true }));
+    const cs = [...new Set(rows.map(r => r.cls))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const ss = [...new Set(rows.map(r => r.subject))];
+    $("nP").textContent = rows.length; $("nC").textContent = cs.length; $("nS").textContent = ss.length;
+    const keepC = $("xClass").value, keepS = $("xSub").value;
+    $("xClass").innerHTML = `<option value="">All classes</option>` + cs.map(c => `<option value="${esc(c)}">${esc(className(c))}</option>`).join("");
+    $("xSub").innerHTML = `<option value="">All subjects</option>` + ss.map(k => `<option value="${esc(k)}">${esc(subjectInfo(k).name)}</option>`).join("");
+    if (cs.includes(keepC)) $("xClass").value = keepC;
+    if (ss.includes(keepS)) $("xSub").value = keepS;
+    draw();
+  }
+  function draw() {
+    const c = $("xClass").value, s = $("xSub").value, q = $("xQ").value.trim().toLowerCase();
+    const list = rows.filter(r => (!c || r.cls === c) && (!s || r.subject === s) && (!q || r.title.toLowerCase().includes(q)));
+    $("shown").textContent = list.length === rows.length ? "" : `(${list.length} of ${rows.length})`;
+    $("items").innerHTML = list.length ? list.map(r => {
+      const si = subjectInfo(r.subject);
+      return `<div class="item" style="${si.st}"><span class="dot"></span><div class="tx"><b>${esc(r.title)}</b><small>${esc(className(r.cls))} · ${esc(si.name)}</small></div>
+        <div class="acts"><a class="sm btn" href="read.html?id=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Open</a><button class="sm" data-edit="${esc(r.id)}">Edit</button><button class="sm del" data-del="${esc(r.id)}">Delete</button></div></div>`;
+    }).join("") : `<p style="color:var(--mute)">No PDFs here yet. Add one with the form.</p>`;
+  }
+  ["xClass", "xSub"].forEach(id => $(id).onchange = draw);
+  $("xQ").oninput = draw;
+  $("items").addEventListener("click", async e => {
+    const ed = e.target.closest("[data-edit]"); if (ed) return startEdit(ed.dataset.edit);
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Tap to confirm"; setTimeout(() => { b.classList.remove("sure"); b.textContent = "Delete"; }, 4000); return; }
+    b.disabled = true;
+    try { await deleteDoc(doc(db, "pdfs", b.dataset.del)); if (editId === b.dataset.del) resetForm(); toast("Deleted"); await load(); await publish(); }
+    catch (err) { toast(err.code === "permission-denied" ? "Firebase refused. Update Firestore rules." : "Couldn't delete."); b.disabled = false; }
   });
 
-  $("send").onclick = () => {
-    const title = $("title").value.trim(), subject = $("subject").value, file = $("file").files[0];
-    if (!title || !file) return say("m", "Add a title and choose a PDF.", "err");
-    $("send").disabled = true; say("m", "Uploading…");
-    const r = new FileReader();
-    r.onload = async () => {
-      try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ fileName: file.name, mimeType: file.type, base64: String(r.result).split(",")[1] }) });
-        const data = await res.json();
-        if (!data.success) throw new Error("Upload failed");
-        await addDoc(collection(db, "pdfs"), { title, subject, url: data.fileUrl, createdAt: new Date() });
-        try { localStorage.removeItem("ms_pdfs"); } catch {}
-        say("m", "Uploaded ✓", "ok"); $("title").value = ""; $("file").value = ""; loadRows();
-      } catch (e) { say("m", e.message, "err"); }
-      $("send").disabled = false;
-    };
-    r.readAsDataURL(file);
-  };
+  // Rebuild the single catalog document students read (1 read per visit, whatever the number of PDFs)
+  async function publish(quiet) {
+    try {
+      await setDoc(doc(db, "catalog", "pdfs"), { list: rows.filter(r => r.url).map(r => ({ id: r.id, title: r.title, subject: r.subject, class: r.cls, url: r.url })), at: serverTimestamp() });
+      try { localStorage.removeItem("ms_pdfs2"); } catch {}
+      if (!quiet) toast("Done ✓ Students see it on their next visit (within an hour).");
+    } catch (err) { console.warn(err); if (!quiet) toast(err.code === "permission-denied" ? "Saved, but the student list couldn't update. Update Firestore rules." : "Couldn't update the student list."); }
+  }
+  $("sync").onclick = async () => { $("sync").disabled = true; try { await load(); await publish(); } catch {} $("sync").disabled = false; };
 }
 </script>
 </body>

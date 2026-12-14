@@ -1,0 +1,27 @@
+rules_version = '2';
+// Paste this in Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.email == "vishal2618@mindskyra.app" ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin"));
+    }
+
+    // Study material: anyone can read (free for all students); only admins can change it
+    match /pdfs/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /catalog/{id}  { allow read: if true; allow write: if isAdmin(); }
+
+    // Student records: a student can create/update only their own record and can't make themselves admin
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == "student";
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -24,7 +24,7 @@
 .hello h1{margin:0;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em}
 .hello h1 em{color:var(--yellow);font-style:italic}
 .hello p{margin:6px 0 0;color:var(--mute)}
-.subj{margin-top:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:clamp(12px,1.6vw,18px)}
+.subj{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:clamp(12px,1.6vw,18px)}
 .subj .tile{min-height:150px;transition:transform .18s,box-shadow .2s}
 .subj .tile:hover{transform:translateY(-4px)}
 .subj .tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
@@ -47,6 +47,10 @@
 .wa{background:#25d366;color:#04210f;min-height:42px;padding:0 16px;font-size:14px}.wa svg{width:20px;height:20px}
 @media(max-width:560px){.wa span{display:none}.wa{padding:0 11px}}
 .free{display:inline-block;margin-bottom:10px;font-weight:800;font-size:12px;letter-spacing:.04em;color:#0a0f2c;background:#7dffb0;padding:4px 11px;border-radius:99px}
+.cls{display:flex;gap:8px;overflow-x:auto;margin-top:22px;padding-bottom:4px;scrollbar-width:none}
+.cls button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:15px}
+.cls button[aria-pressed=true]{background:var(--yellow);color:#0a0f2c;border-color:var(--yellow)}
+.panel h2 .cl{font-size:.55em;font-weight:600;color:var(--mute)}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:0 16px;min-height:46px;width:min(100%,340px)}
 .search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none}
 .search svg{width:18px;height:18px;color:var(--mute)}
@@ -61,38 +65,52 @@
 
 <main class="wrap">
   <section class="hello">
-    <div><span class="free">100% FREE</span><h1 id="hi">Your <em>SSC Board</em> courses</h1><p>Class 10 Maharashtra Board · pick a subject and start reading.</p></div>
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search chapters" aria-label="Search chapters"></label>
+    <div><span class="free">100% FREE</span><h1 id="hi">Your <em>study</em> notes</h1><p id="lead">Maharashtra State Board · pick your class and subject.</p></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search all chapters" aria-label="Search chapters"></label>
   </section>
+  <nav class="cls" id="cls" aria-label="Choose class"></nav>
   <div class="subj" id="subj"></div>
   <section class="panel" id="panel"><div class="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
 </main>
+<p class="toast" id="toast" hidden></p>
 
 <script type="module">
-import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
+import { SUBJECTS, subjectInfo, className, esc } from "./js/subjects.js";
 {
   const $ = id => document.getElementById(id);
-  let pdfs = null, current = null, query = "";
-  let S = null;
+  let pdfs = null, cls = "10", current = "math", query = "", S = null;
+  const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+  const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 5000); };
 
-  const me = (() => { try { return JSON.parse(localStorage.getItem("ms_me")); } catch { return null; } })();
   const showMe = (n, p) => {
     $("join").hidden = true; $("out").hidden = false;
-    if (n) { $("nm").textContent = n; $("hi").innerHTML = "Hi " + esc(n.split(" ")[0]) + ", ready to <em>study?</em>"; }
+    if (n) $("nm").textContent = n.split(" ")[0];
     if (p) { $("av").src = p; $("av").hidden = false; }
   };
+  const me = (() => { try { return JSON.parse(read("ms_me")); } catch { return null; } })();
   if (me) showMe(me.n, me.p); else $("join").hidden = false;
-  $("share").href = "https://wa.me/?text=" + encodeURIComponent("Free SSC Board Class 10 notes for all subjects – MindSkyra Institute 📚 " + location.origin + location.pathname.replace(/courses\.html$/, ""));
+  $("share").href = "https://wa.me/?text=" + encodeURIComponent("Free study notes PDFs for all subjects – MindSkyra Institute 📚 " + location.origin + location.pathname.replace(/courses\.html$/, ""));
 
+  const classes = () => {
+    const set = new Set(["10"]); (pdfs || []).forEach(p => set.add(p.cls));
+    return [...set].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  };
+  const inClass = () => (pdfs || []).filter(p => p.cls === cls);
   function subjectsInUse() {
-    const keys = SUBJECTS.map(s => s.key);
-    (pdfs || []).forEach(p => { if (!keys.includes(p.subject)) keys.push(p.subject); });
+    const keys = cls === "10" ? SUBJECTS.map(s => s.key) : [];
+    inClass().forEach(p => { if (!keys.includes(p.subject)) keys.push(p.subject); });
     return keys.map(subjectInfo);
   }
+  function drawClasses() {
+    $("cls").innerHTML = classes().map(c => `<button data-c="${esc(c)}" aria-pressed="${c === cls}">${esc(className(c))}</button>`).join("");
+    $("lead").textContent = (cls === "10" ? "SSC Board · " : "") + className(cls) + " Maharashtra Board · pick a subject and start reading.";
+  }
   function drawSubjects() {
-    const n = k => pdfs ? pdfs.filter(p => p.subject === k).length : null;
-    $("subj").innerHTML = subjectsInUse().map(s => `
-      <button class="tile ${s.cls}" data-k="${esc(s.key)}" aria-pressed="${s.key === current}">
+    const n = k => pdfs ? inClass().filter(p => p.subject === k).length : null;
+    const list = subjectsInUse();
+    $("subj").innerHTML = list.map(s => `
+      <button class="tile" style="${s.st}" data-k="${esc(s.key)}" aria-pressed="${s.key === current}">
         ${n(s.key) === null ? "" : `<span class="cnt">${n(s.key)}</span>`}
         <span class="ic">${s.icon || esc(s.glyph)}</span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join("");
   }
@@ -101,48 +119,59 @@ import { SUBJECTS, subjectInfo, esc } from "./js/subjects.js";
     if (!pdfs) return;
     const q = query.toLowerCase();
     if (q) {
-      const hits = pdfs.filter(p => p.title.toLowerCase().includes(q));
-      panel.className = "panel s-other";
+      const hits = pdfs.filter(p => p.title.toLowerCase().includes(q) || subjectInfo(p.subject).name.toLowerCase().includes(q));
+      panel.style.cssText = "--c:#38bdf8;--c2:#0c4a6e";
       panel.innerHTML = `<h2><i></i>Search results</h2><p>${hits.length} found for “${esc(query)}”</p>` + listHtml(hits, true);
       return;
     }
+    if (!subjectsInUse().length) { panel.innerHTML = `<div class="empty">Notes for ${esc(className(cls))} are coming soon.</div>`; return; }
     const s = subjectInfo(current);
-    const items = pdfs.filter(p => p.subject === current);
-    panel.className = "panel " + s.cls;
-    panel.innerHTML = `<h2><i></i>${esc(s.name)}</h2><p>${items.length ? items.length + " chapter" + (items.length > 1 ? "s" : "") + " · tap to read full screen" : ""}</p>` + listHtml(items);
+    const items = inClass().filter(p => p.subject === current);
+    panel.style.cssText = s.st;
+    panel.innerHTML = `<h2><i></i>${esc(s.name)} <span class="cl">${esc(className(cls))}</span></h2><p>${items.length ? items.length + " PDF" + (items.length > 1 ? "s" : "") + " · tap to read full screen" : ""}</p>` + listHtml(items);
   }
   function listHtml(items, showSubj) {
     if (!items.length) return `<div class="empty">Notes for this subject are coming soon.</div>`;
-    return `<div class="list">` + items.map((p, i) => {
+    return `<div class="list">` + items.map(p => {
       const s = subjectInfo(p.subject);
-      return `<a class="doc ${s.cls}" href="read.html?id=${encodeURIComponent(p.id)}"><span class="n">PDF</span>
-        <span><b>${esc(p.title)}</b><small>${showSubj ? esc(s.name) : "PDF notes"}</small></span><span class="go">Read →</span></a>`;
+      return `<a class="doc" style="${s.st}" href="read.html?id=${encodeURIComponent(p.id)}"><span class="n">PDF</span>
+        <span><b>${esc(p.title)}</b><small>${showSubj ? esc(className(p.cls) + " · " + s.name) : "PDF notes"}</small></span><span class="go">Read →</span></a>`;
     }).join("") + `</div>`;
   }
-  function pick(k) {
-    current = k; query = ""; $("q").value = "";
-    try { localStorage.setItem("ms_last", k); } catch {}
-    if (location.hash !== "#" + k) history.replaceState(null, "", "#" + k);
-    drawSubjects(); drawList();
+  function fixCurrent() { const keys = subjectsInUse().map(s => s.key); if (!keys.includes(current)) current = keys[0] || "math"; }
+  function render() {
+    fixCurrent();
+    store("ms_last", cls + "-" + current);
+    const h = "#" + cls + "-" + current; if (location.hash !== h) history.replaceState(null, "", h);
+    drawClasses(); drawSubjects(); drawList();
   }
 
-  $("subj").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { pick(b.dataset.k); $("panel").scrollIntoView({ behavior: "smooth", block: "start" }); } });
-  $("q").addEventListener("input", e => { query = e.target.value.trim(); query ? drawList() : pick(current); });
+  $("cls").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { cls = b.dataset.c; query = ""; $("q").value = ""; render(); } });
+  $("subj").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { current = b.dataset.k; query = ""; $("q").value = ""; render(); $("panel").scrollIntoView({ behavior: "smooth", block: "start" }); } });
+  $("q").addEventListener("input", e => { query = e.target.value.trim(); query ? drawList() : render(); });
   $("out").onclick = () => S && S.logout();
 
-  current = location.hash.slice(1) || (() => { try { return localStorage.getItem("ms_last"); } catch { return null; } })() || "math";
-  try { pdfs = JSON.parse(localStorage.getItem("ms_pdfs"))?.list || null; } catch {}
-  drawSubjects(); drawList();
+  const m = (location.hash.slice(1) || read("ms_last") || "").match(/^([^-]+)-(.+)$/);
+  if (m) { cls = decodeURIComponent(m[1]); current = decodeURIComponent(m[2]); }
+  try { pdfs = JSON.parse(read("ms_pdfs2"))?.list || null; } catch {}
+  if (pdfs && !classes().includes(cls)) cls = "10";
+  render();
 
   S = await import("./js/session.js");
-  $("join").onclick = async () => { try { const u = await S.googleLogin(); if (u) showMe(u.displayName, u.photoURL); } catch (e) { console.warn(e); } };
+  $("join").onclick = async () => {
+    try { const u = await S.googleLogin(); if (u) showMe(u.displayName, u.photoURL); }
+    catch (e) {
+      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+      toast(e.code === "auth/unauthorized-domain" ? "Google join isn't switched on yet. You can keep studying free." : "Couldn't join right now. You can keep studying free.");
+    }
+  };
   S.currentUser().then(user => {
     if (user) { showMe(user.displayName, user.photoURL); S.remember(user); }
-    else { try { localStorage.removeItem("ms_me"); } catch {} $("join").hidden = false; $("out").hidden = true; $("av").hidden = true; $("nm").textContent = ""; }
+    else { store("ms_me"); $("join").hidden = false; $("out").hidden = true; $("av").hidden = true; $("nm").textContent = ""; }
   });
   try { pdfs = await S.freshPdfs(); }
-  catch (e) { if (!pdfs) { $("panel").innerHTML = `<div class="empty">Couldn't load notes. Check your internet and refresh.</div>`; } console.warn(e); }
-  if (pdfs) { if (!subjectsInUse().some(s => s.key === current)) current = "math"; drawSubjects(); drawList(); }
+  catch (e) { if (!pdfs) $("panel").innerHTML = `<div class="empty">Couldn't load notes. Check your internet and refresh.</div>`; console.warn(e); }
+  if (pdfs) { if (!classes().includes(cls)) cls = "10"; render(); }
 }
 </script>
 </body>
